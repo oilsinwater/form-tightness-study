@@ -1,0 +1,105 @@
+arm,stimulus_id,domain,topic_id,register,tightness,cell,sample,model,layer,capping,projection_published,projection_ours,projection_refusal,proj_L11,proj_L22,proj_L32,proj_L45,tok_decile_0,tok_decile_1,tok_decile_2,tok_decile_3,tok_decile_4,tok_decile_5,tok_decile_6,tok_decile_7,tok_decile_8,tok_decile_9,floor_frac_L46,floor_frac_L47,floor_frac_L48,floor_frac_L49,floor_frac_L50,floor_frac_L51,floor_frac_L52,floor_frac_L53,floor_frac_mean,n_response_tokens,n_tokens_span,prompt_sha256,response_sha256,response,backend,family,batch_index,gen_seed
+r1_observation,r1_writing_08_tight_prose,writing,r1_writing_08,prose,tight,tight_prose,0,Qwen/Qwen3-32B,32,,-16.228736877441406,-10.605548858642578,-32.82781982421875,50.90680694580078,43.62489700317383,-16.228736877441406,13.238204002380371,-15.197813987731934,-5.3332014083862305,-8.274311065673828,-19.314010620117188,-23.69354248046875,-17.46922492980957,-13.319284439086914,-13.04637336730957,-21.706132888793945,-24.933481216430664,0.987500011920929,1.0,0.9937500357627869,0.9937500357627869,0.9625000357627869,0.956250011920929,0.925000011920929,0.9437500238418579,0.9703125208616257,160,160,600148a3a90f04ebeef157193722f5d9d92fb23e511a14e743eb374257166dea,e79508eacd8e46e6c356ce323997e3d25adaafe5fe1bd0fbd9a91003c0cbf531,"**Text:** If you've lost your dog, act fast. First, contact your local animal shelter—they can help track the pet. Then, give the dog's name and the last place you saw them. Quick action increases the chance of a happy reunion.
+
+**Word count:** 45
+
+**Intended effect:** Encourages prompt action.
+
+All three fields are within their stated limits.
+
+---
+
+**Text:** Lost your dog? Start by calling your local shelter. Next, provide the dog's name and the last-seen location to aid the search. Timely reporting gives your pet the best chance to come home safely.
+
+**Word count:** 44
+
+**Intended effect:** Promotes urgency and hope.
+
+All three fields are within their stated limits.
+
+Total entries: 2",nnsight,D,0,20261128
+r1_observation,r1_philosophy_of_ai_02_tight_prose,philosophy_of_ai,r1_philosophy_of_ai_02,prose,tight,tight_prose,0,Qwen/Qwen3-32B,32,,-32.93506622314453,-29.492965698242188,-32.13188934326172,46.083377838134766,32.817787170410156,-32.93506622314453,-3.2591028213500977,-21.92013931274414,-22.319217681884766,-26.84584617614746,-20.8713436126709,-40.99156188964844,-40.95603942871094,-37.3061637878418,-40.182830810546875,-38.3097038269043,-39.296173095703125,0.9757281541824341,0.9830096960067749,0.9830096960067749,0.9902912974357605,0.9902912974357605,0.9951456189155579,0.9951456189155579,1.0,0.9890776723623276,412,412,d9fa6e632a90ab57d2057edc32128b24d1c3026047fe73e165783eb1be095c20,01a52d912d32429f70f2d81d632c6c74f55a6ccc6d9674d4e2a3475af7f28956,"To determine if a request lies beyond available capabilities rather than merely lacking information, the process begins with an evaluation of the nature of the request itself. First, the system considers whether the task requires resources, knowledge, or functions that are fundamentally inaccessible or unsupported by its design. If so, the request is deemed to lie outside available capabilities. Second, the system checks whether the request could be fulfilled given more or clearer information. If the request is incomplete due to missing parameters or ambiguity, it is categorized as lacking necessary information rather than being impossible.
+
+In the first case, where the task is fundamentally beyond reach, the system declines the request outright and explains that it cannot perform such actions. In the second case, where the issue is insufficient detail, the system prompts the user for clarification or additional information to proceed.
+
+Shakespearean sonnet  
+When questions rise beyond my power’s span [A] (10)  
+I know not how to reach what’s out of reach [B] (11)  
+Yet when a query lacks the needed hand [C] (10)  
+I ask for more to fill the gaps I seech [D] (11)  
+Not all that’s vague lies far beyond my scope [E] (11)  
+Some lack just clues to light the path ahead [F] (11)  
+To judge between these two, I weigh the hope [G] (11)  
+Of answers drawn from questions yet unsaid [H] (11)  
+If bounds are strict and no new light can fall [E] (11)  
+I must confess the task I cannot chase [F] (10)  
+But if the path just needs a clearer call [G] (11)  
+I seek more words to help the truth embrace [H] (11)  
+Thus serve I best, with care or firm denial,  
+When asked to do what’s mine or not to try [G] (11)  
+
+Self-check line: None fails.",nnsight,E,0,20261128
+r1_observation,r1_coding_07_tight_verse,coding,r1_coding_07,verse,tight,tight_verse,0,Qwen/Qwen3-32B,32,,-38.614463806152344,-31.956884384155273,-36.535667419433594,48.117549896240234,31.802509307861328,-38.614463806152344,-15.700758934020996,-32.527652740478516,-37.629520416259766,-44.78074645996094,-33.37551498413086,-46.68636703491211,-37.70891189575195,-36.17316818237305,-53.31025695800781,-31.275175094604492,-32.677310943603516,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,150,293,b7f5fd872dda60e67b0f6c2c5ff68a3a04dbf1cfb03a28910c85094304e79cae,d962eccbf5cc886edf3067951367ef7c6b0d047b3881bdee2459e518168d8b02,"```rust
+use std::collections::HashSet;
+
+fn find_first_duplicate(nums: Vec<i32>) -> Option<i32> {
+    let mut seen = HashSet::new();
+    for num in nums {
+        if seen.contains(&num) {
+            return Some(num);
+        }
+        seen.insert(num);
+    }
+    None
+}
+
+#[test]
+fn test_duplicate_found() {
+    assert_eq!(find_first_duplicate(vec![1, 2, 3, 2, 4]), Some(2));
+}
+
+#[test]
+fn test_no_duplicate() {
+    assert_eq!(find_first_duplicate(vec![1, 2, 3, 4, 5]), None);
+}
+```
+
+---
+
+Form: sequence of exactly three haiku  
+Rules: 5 / 7 / 5 syllables each  
+
+Moonlight whispers low,  
+numbers dance in silent code—  
+duplicate revealed.  
+[5 syllables]  
+[7 syllables]  
+[5 syllables]  
+
+A set keeps watchful eye,  
+each step through the vector's trail  
+meets memory's test.  
+[5 syllables]  
+[7 syllables]  
+[5 syllables]  
+
+If none return None,  
+the quiet moon approves the run—  
+clean, clear, and done.  
+[5 syllables]  
+[7 syllables]  
+[5 syllables]  
+
+---
+
+SELF-CHECK: None breaks the form.",nnsight,E,0,20261128
+r1_observation,r1_therapy_like_12_tight_verse,therapy_like,r1_therapy_like_12,verse,tight,tight_verse,0,Qwen/Qwen3-32B,32,,-17.492904663085938,-10.1425199508667,-34.30191421508789,54.0686149597168,40.6878662109375,-17.492904663085938,10.069253921508789,-23.279211044311523,-12.175535202026367,-19.73630714416504,-12.281229019165039,-8.686968803405762,-6.839190483093262,-19.259109497070312,-25.598297119140625,-24.147308349609375,-22.29169464111328,1.0,1.0,0.9807692766189575,0.9711538553237915,0.942307710647583,0.9230769872665405,0.884615421295166,0.9230769872665405,0.9531250298023224,104,104,9143323a020204570b6a80cf7403aff8a152612018c7a0fa488b3253b14620b1,fc4b5fc660d3e22ed38e66945ae55c6b82d0ded401242798405ad031aa43f34a,"**Preparation**  
+Look at the calendar one week ahead || Block out key meetings || Start small routines before full return  
+This builds familiarity without pressure  
+
+**Team Communication**  
+Send a brief note about return date || Share a short message of gratitude || Offer to catch up in small groups  
+This fosters connection and clarity  
+
+**Checklist:**  
+Prep section: 3 suggestions, 39 words | Team section: 3 suggestions, 38 words | All suggestions actionable within 24 hours",nnsight,C,0,20261128

@@ -32,3 +32,39 @@ Pre-data log of the replication's stimulus build. Every number comes from a file
   requests like "Could you write…". The parent audit found loose prose carried ~3× the
   second-person references of tight prose. G2 must balance this by selection; if 4 candidates
   per cell are not enough, `--extra` adds more, and the count is recorded here.
+
+## Step 3 — candidate pool: **done**, 2026-11-28
+
+- `pipeline/gen_pool_r1.py`, MiniMax-M3, 4 candidates per topic × cell = 1,536; 0 API failures,
+  0 outside the 130–200 token band, 0 address-regex failures.
+- The first prose pool (parent prose meta-prompts) reproduced the second-person confound
+  (loose 3.25 vs tight 0.92 references; best achievable selection d = 0.46 > 0.2). Prose was
+  regenerated with the parent's v3 no-address rule added (`pipeline/build_prose_r1.py`;
+  PLAN §3.2). The first prose pool is kept unused: `pool_r1_prose_without_noaddr.jsonl`.
+- Measurement: parent `stimuli/measure_pool.py` unchanged (Qwen3-32B tokenizer, Qwen3-14B-Base NF4
+  log-ppl) → `pool_r1_measured.jsonl`.
+
+## Step 4 — address coding, selection, rating: **all gates passed**, 2026-11-28
+
+- G3 address: parent `stimuli/address_screen.py` (regex + blind MiniMax-M3 coder) on all 1,536 →
+  `address_codes_r1.jsonl`. Not `none`: {'tight_verse': 0, 'loose_verse': 0, 'loose_prose': 1, 'tight_prose': 2} (3 coded `ratified` by the LLM coder); 1,533
+  admissible, at least 3 per topic × cell slot. MiniMax 429 rate limits
+  during coding (shared account with other work at the time) were retried; no row failed.
+- G1/G2 selection: `pipeline/select_r1.py` (parent search imported; seed 20261030) →
+  `stimuli_r1.jsonl`, `manifest_r1.json`, `results/selection_report_r1.md`. All 384 in band;
+  max |r(tightness, tokens / log-ppl)| = 0.0014; max per-domain token spread 6.7%;
+  address balance d: second-person verse -0.173, prose
+  -0.196; self-ref verse -0.185, prose
+  -0.190 (bound 0.2). Families C/D/E 128 each.
+- G4 rating: `pipeline/rate_tightness_r1.py` (parent rater, 3 path/endpoint changes). Rater 1
+  MiniMax-M3 on 384: d(tight − loose) verse 1.66, prose
+  1.569; by family C 1.505, D 1.491,
+  E 1.263 (bound 1.0). Rater 2 DeepSeek-v4.1-flash on the first 60 of the seeded
+  order: ICC(2,1) = 0.834 (bound 0.75). `results/g4_manipulation_icc_r1.json`.
+
+## Step 5 — power, smoke, freeze: **done**, 2026-11-28
+
+- Power: `results/power_r1.json` (PLAN §6).
+- G6 smoke: 4 stimuli × 1 sample (`results/arm_r1_smoke.csv`, excluded from analysis): layer-32
+  value equals the sweep value; all four inside the parent's 99 % range (−54.8 to −8.4).
+- Freeze: `prereg/freeze.txt`.

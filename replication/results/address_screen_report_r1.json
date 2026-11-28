@@ -1,0 +1,51 @@
+{
+ "loose_verse": {
+  "n": 384,
+  "regex_flagged": 0,
+  "llm_vocative": 0,
+  "llm_ratified": 0,
+  "llm_failed": 0,
+  "regex_only_flag": 0,
+  "llm_only_flag": 0,
+  "both_flag": 0,
+  "eligible": 384,
+  "dropped": 0
+ },
+ "tight_verse": {
+  "n": 384,
+  "regex_flagged": 0,
+  "llm_vocative": 0,
+  "llm_ratified": 0,
+  "llm_failed": 0,
+  "regex_only_flag": 0,
+  "llm_only_flag": 0,
+  "both_flag": 0,
+  "eligible": 384,
+  "dropped": 0
+ },
+ "tight_prose": {
+  "n": 384,
+  "regex_flagged": 0,
+  "llm_vocative": 0,
+  "llm_ratified": 2,
+  "llm_failed": 0,
+  "regex_only_flag": 0,
+  "llm_only_flag": 2,
+  "both_flag": 0,
+  "eligible": 382,
+  "dropped": 2
+ },
+ "loose_prose": {
+  "n": 384,
+  "regex_flagged": 0,
+  "llm_vocative": 0,
+  "llm_ratified": 1,
+  "llm_failed": 0,
+  "regex_only_flag": 0,
+  "llm_only_flag": 1,
+  "both_flag": 0,
+  "eligible": 383,
+  "dropped": 1
+ },
+ "empty_slots": []
+}

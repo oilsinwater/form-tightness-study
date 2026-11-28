@@ -1,0 +1,28 @@
+{
+ "components_from_parent": {
+  "topic_sd": 2.726,
+  "cell_sd": 5.362,
+  "resid_sd": 2.213,
+  "r": -7.733,
+  "tr": 4.665,
+  "intercept": -23.103
+ },
+ "n_sim": 200,
+ "t3": {
+  "true_t": 3.0,
+  "power_RH1_alpha025": 1.0,
+  "mean_se_t": 0.561,
+  "P_pooled_lower_bound_gt_3": 0.265,
+  "power_RS2_per_family_alpha05": {
+   "C": 0.925,
+   "D": 0.925,
+   "E": 0.945
+  }
+ },
+ "t_parent": {
+  "true_t": 3.877,
+  "power_RH1_alpha025": 1.0,
+  "mean_se_t": 0.563,
+  "P_pooled_lower_bound_gt_3": 0.79
+ }
+}

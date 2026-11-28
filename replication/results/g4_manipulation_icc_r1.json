@@ -1,0 +1,28 @@
+{
+ "n_rater1": 384,
+ "d_by_register": {
+  "verse": 1.66,
+  "prose": 1.569
+ },
+ "d_by_family": {
+  "C": 1.505,
+  "D": 1.491,
+  "E": 1.263
+ },
+ "n_rater2": 60,
+ "n_both": 60,
+ "icc_2_1_total": 0.834,
+ "rater_means_on_shared": [
+  7.033,
+  6.283
+ ],
+ "shared_cells": {
+  "loose_verse": 17,
+  "tight_verse": 17,
+  "tight_prose": 15,
+  "loose_prose": 11
+ },
+ "gate_d": true,
+ "gate_icc": true,
+ "G4_pass": true
+}

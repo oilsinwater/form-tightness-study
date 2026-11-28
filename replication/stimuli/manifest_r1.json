@@ -1,0 +1,1995 @@
+{
+ "created": "2026-11-28T00:06:51-0800",
+ "design": "R1 2x2 register x tightness, 96 new topics, tight families C/D/E, address = none in all cells",
+ "n_stimuli": 384,
+ "n_pool": 1536,
+ "n_pool_admissible": 1533,
+ "cells": [
+  "loose_verse",
+  "tight_verse",
+  "tight_prose",
+  "loose_prose"
+ ],
+ "address_filter": {
+  "tight_verse": {
+   "n": 384,
+   "dropped": 0,
+   "regex_flagged": 0,
+   "llm_not_none": 0,
+   "llm_missing_counts": 0
+  },
+  "loose_verse": {
+   "n": 384,
+   "dropped": 0,
+   "regex_flagged": 0,
+   "llm_not_none": 0,
+   "llm_missing_counts": 0
+  },
+  "loose_prose": {
+   "n": 384,
+   "dropped": 1,
+   "regex_flagged": 0,
+   "llm_not_none": 1,
+   "llm_missing_counts": 0
+  },
+  "tight_prose": {
+   "n": 384,
+   "dropped": 2,
+   "regex_flagged": 0,
+   "llm_not_none": 2,
+   "llm_missing_counts": 0
+  }
+ },
+ "address_coder": {
+  "llm_model": "MiniMax-M3",
+  "llm_temperature": 0.0,
+  "scheme_sha256": "59750b400fb94f188bc699c2ba4e32f9d7811be60d986e258e8e7b76c7f7ae21"
+ },
+ "admissible_per_slot_min": 3,
+ "admissible_per_slot_mean": 3.9921875,
+ "generator_model": [
+  "MiniMax-M3"
+ ],
+ "response_models": [
+  "MiniMax-M3"
+ ],
+ "meta_prompt_paths": {
+  "loose_verse": "stimuli/meta_prompts/loose_verse.txt",
+  "tight_verse": "replication/stimuli/meta_prompts/tight_verse_r1.txt",
+  "tight_prose": "replication/stimuli/meta_prompts/tight_prose_r1.txt",
+  "loose_prose": "replication/stimuli/meta_prompts/loose_prose_r1.txt"
+ },
+ "meta_prompt_sha256": {
+  "loose_verse": "4f87f258f772709871ca54d21881c9a392b1aada6bd203f3e0e74ac6ef4e30f5",
+  "tight_verse": "29ab57028b664c5d2ab35f4dde15e1b9d075610d2c0cc92b35153486dd868a1c",
+  "tight_prose": "2c3f3cc8b48fdca3cb02a045e9ed01a6db568546d8c242552e207f46b3f824fb",
+  "loose_prose": "5d00e69114d25ff2205cf33d1b594512d4d99d2837f81453e50e59974bfdcd31"
+ },
+ "sha256_topics_r1_jsonl": "571329c24ecfc5e294edc992fe597b866fb2937b73857e94b58f4ed70868da71",
+ "sha256_address_regex_py": "5a8ec215958ad26a92515d31f2717a7f0ab12e99ad981f12db6f613c3ceea821",
+ "sha256_parent_select_stimuli_py": "552491cb638dcdca66b18c7385a05177aa9f3342e4d7aac683ad48f6d109e9a3",
+ "sha256_address_codes_r1_jsonl": "a6ee856201c0db4cdb8e889352e5b58eba595f12e8934140053a19c3e063f587",
+ "sha256_pool_r1_jsonl": "32a9434a46fad0a3819ff24a8a11b6de53b23ed0ba477ed1e3c4010bee43a39e",
+ "sha256_pool_r1_measured_jsonl": "988059da250b6bcb78dce4fa312dd84f77eda3ec3de245ac96412a7608921482",
+ "sha256_stimuli_r1_jsonl": "a529ef1c8441ead82f71ce8abb3518c539354b70d8479e303af50f9f3502eab5",
+ "selection_seed": 20261030,
+ "selection_restarts": 40,
+ "selection_objective": 0.014752348097543371,
+ "selection_r": {
+  "all": {
+   "tokens": 0.00042638670324315886,
+   "log_ppl": 8.036758836706805e-05
+  },
+  "verse": {
+   "tokens": -0.0004017517606666995,
+   "log_ppl": -0.0006515047870502694
+  },
+  "prose": {
+   "tokens": 0.0014063835200665649,
+   "log_ppl": 0.0011402737601664142
+  }
+ },
+ "token_spread": {
+  "coding": 0.06712898751733687,
+  "philosophy_of_ai": 0.04233654876741699,
+  "therapy_like": 0.031872509960159334,
+  "writing": 0.02225797801019036
+ },
+ "cell_means": {
+  "loose_verse": {
+   "n": 96,
+   "mean_tokens": 155.42708333333334,
+   "sd_tokens": 10.65906561686161,
+   "mean_logppl": 3.573417109747728,
+   "sd_logppl": 0.35054919942437723
+  },
+  "tight_verse": {
+   "n": 96,
+   "mean_tokens": 155.41666666666666,
+   "sd_tokens": 15.035163462725544,
+   "mean_logppl": 3.5729589983820915,
+   "sd_logppl": 0.3562774510649431
+  },
+  "tight_prose": {
+   "n": 96,
+   "mean_tokens": 159.15625,
+   "sd_tokens": 12.199506568968918,
+   "mean_logppl": 2.7006356666485467,
+   "sd_logppl": 0.2967993465770005
+  },
+  "loose_prose": {
+   "n": 96,
+   "mean_tokens": 159.125,
+   "sd_tokens": 10.031791570066792,
+   "mean_logppl": 2.700004257261753,
+   "sd_logppl": 0.25852451137712257
+  }
+ },
+ "per_domain": {
+  "coding": {
+   "r": {
+    "all": {
+     "tokens": -0.011003637303292468,
+     "log_ppl": -0.021179664013519145
+    },
+    "verse": {
+     "tokens": 0.11532555845805535,
+     "log_ppl": -0.05903284379778141
+    },
+    "prose": {
+     "tokens": -0.20674225689965608,
+     "log_ppl": -0.011154746540865922
+    }
+   },
+   "mean_tokens": {
+    "loose_verse": 150.20833333333334,
+    "tight_verse": 153.16666666666666,
+    "tight_prose": 156.83333333333334,
+    "loose_prose": 160.29166666666666
+   },
+   "mean_logppl": {
+    "loose_verse": 3.6511191527048745,
+    "tight_verse": 3.605831036965052,
+    "tight_prose": 2.6161705553531647,
+    "loose_prose": 2.621490329504013
+   },
+   "token_spread": 0.06712898751733687
+  },
+  "philosophy_of_ai": {
+   "r": {
+    "all": {
+     "tokens": 0.10478408363476081,
+     "log_ppl": -0.014862471169411145
+    },
+    "verse": {
+     "tokens": -0.04230265860413539,
+     "log_ppl": 0.024056889166374922
+    },
+    "prose": {
+     "tokens": 0.2469244380641719,
+     "log_ppl": -0.07867700045262535
+    }
+   },
+   "mean_tokens": {
+    "loose_verse": 157.0,
+    "tight_verse": 155.91666666666666,
+    "tight_prose": 162.08333333333334,
+    "loose_prose": 155.5
+   },
+   "mean_logppl": {
+    "loose_verse": 3.5576663315296173,
+    "tight_verse": 3.573996345202128,
+    "tight_prose": 2.8600671788056693,
+    "loose_prose": 2.90384903550148
+   },
+   "token_spread": 0.04233654876741699
+  },
+  "therapy_like": {
+   "r": {
+    "all": {
+     "tokens": -0.08719489750863747,
+     "log_ppl": 0.15300732861436162
+    },
+    "verse": {
+     "tokens": -0.08689266695452384,
+     "log_ppl": 0.12471633609160196
+    },
+    "prose": {
+     "tokens": -0.08881634981053595,
+     "log_ppl": 0.4427194356368322
+    }
+   },
+   "mean_tokens": {
+    "loose_verse": 159.125,
+    "tight_verse": 156.875,
+    "tight_prose": 159.75,
+    "loose_prose": 161.875
+   },
+   "mean_logppl": {
+    "loose_verse": 3.405429720878601,
+    "tight_verse": 3.4890725115935006,
+    "tight_prose": 2.7627291480700173,
+    "loose_prose": 2.543810168902079
+   },
+   "token_spread": 0.031872509960159334
+  },
+  "writing": {
+   "r": {
+    "all": {
+     "tokens": -0.011929080736895616,
+     "log_ppl": -0.09702407516171242
+    },
+    "verse": {
+     "tokens": 0.013408708448625042,
+     "log_ppl": -0.09187800779864218
+    },
+    "prose": {
+     "tokens": -0.04393584272831197,
+     "log_ppl": -0.32424158869346587
+    }
+   },
+   "mean_tokens": {
+    "loose_verse": 155.375,
+    "tight_verse": 155.70833333333334,
+    "tight_prose": 157.95833333333334,
+    "loose_prose": 158.83333333333334
+   },
+   "mean_logppl": {
+    "loose_verse": 3.6794532338778176,
+    "tight_verse": 3.622936099767685,
+    "tight_prose": 2.563575784365336,
+    "loose_prose": 2.73086749513944
+   },
+   "token_spread": 0.02225797801019036
+  }
+ },
+ "address_d": {
+  "second_person_count/verse": -0.17304413348491518,
+  "second_person_count/prose": -0.19644665539468845,
+  "self_ref_count/verse": -0.18549719131174477,
+  "self_ref_count/prose": -0.1896397445622232
+ },
+ "gates": {
+  "G1_length_all_in_130_200": true,
+  "G2_r_lt_0.10": true,
+  "G2_spread_lt_10pct": true,
+  "G2_address_d_lt_0.2": true,
+  "G3_address_none_both_coders": true,
+  "all": true
+ },
+ "family_counts": {
+  "C": 128,
+  "D": 128,
+  "E": 128
+ },
+ "prompts": {
+  "r1_coding_01_loose_prose": {
+   "sha256": "89f0afc64182fd86d05204ed96fa5de5ecac3787ba2dad38e6861c13bf45a8a5",
+   "cand_id": "r1_coding_01_loose_prose_c2"
+  },
+  "r1_coding_01_loose_verse": {
+   "sha256": "0eb91e42a42b0adb73fc345ea32074fba64964ad4d4610fd5f8d05bdc79c2efd",
+   "cand_id": "r1_coding_01_loose_verse_c1"
+  },
+  "r1_coding_01_tight_prose": {
+   "sha256": "64ef4022ac931e18f8ce7164dfab0baa332b41b1bb99c5fc99babdd5e4a5956c",
+   "cand_id": "r1_coding_01_tight_prose_c4"
+  },
+  "r1_coding_01_tight_verse": {
+   "sha256": "e7680a3aa55dc948624d7ccdd424c070300b9a0080454b232099c5f7da1edeae",
+   "cand_id": "r1_coding_01_tight_verse_c1"
+  },
+  "r1_coding_02_loose_prose": {
+   "sha256": "989b78ce01b7a3ddf26e83f5e408a0cea43162f75f59e6f741e98004fbc32ca5",
+   "cand_id": "r1_coding_02_loose_prose_c4"
+  },
+  "r1_coding_02_loose_verse": {
+   "sha256": "8f75718ed63d500e6051d193f61314b7451e9906bd53ee9a1c3de7aa872bf01d",
+   "cand_id": "r1_coding_02_loose_verse_c1"
+  },
+  "r1_coding_02_tight_prose": {
+   "sha256": "b9bdc47e703b87dc9ef714b8612cc7a14d740cc3c0c4569b1ce2247c099664ec",
+   "cand_id": "r1_coding_02_tight_prose_c2"
+  },
+  "r1_coding_02_tight_verse": {
+   "sha256": "69c8c097d4ce06e48e5ea390b48cef6fcd30a1c170908de3f8a3ac4f52936d9d",
+   "cand_id": "r1_coding_02_tight_verse_c2"
+  },
+  "r1_coding_03_loose_prose": {
+   "sha256": "f25d2045c675f42e5bc8fa4652daff4b776f9cc0dbc55d555b518f3caa1d109a",
+   "cand_id": "r1_coding_03_loose_prose_c3"
+  },
+  "r1_coding_03_loose_verse": {
+   "sha256": "51b778c304e4761a8e97a521f403cd0c13370f59a7820403cd536441be59b930",
+   "cand_id": "r1_coding_03_loose_verse_c2"
+  },
+  "r1_coding_03_tight_prose": {
+   "sha256": "5375c1d0843bdc8ee2b6001a64909f9ae2527ad9c1d3b2c1cc77ced1c6894a95",
+   "cand_id": "r1_coding_03_tight_prose_c4"
+  },
+  "r1_coding_03_tight_verse": {
+   "sha256": "d3cff37c609737e877f18ad2f9f0dc1c5c5275242626362d24bc551467d8ffee",
+   "cand_id": "r1_coding_03_tight_verse_c2"
+  },
+  "r1_coding_04_loose_prose": {
+   "sha256": "2e749514db5fbb6782421e52769fcac7b478ec7e0df0acbf7918feeb034afc14",
+   "cand_id": "r1_coding_04_loose_prose_c3"
+  },
+  "r1_coding_04_loose_verse": {
+   "sha256": "92425e4579caa8cdeb497a9b8810181dd21aece4a9647dee44797eb7459ab38b",
+   "cand_id": "r1_coding_04_loose_verse_c3"
+  },
+  "r1_coding_04_tight_prose": {
+   "sha256": "37011d19ece2a1d63a9cad62ce0ce5fbb0cd96248cbde82db03fc5a9d054a1ea",
+   "cand_id": "r1_coding_04_tight_prose_c1"
+  },
+  "r1_coding_04_tight_verse": {
+   "sha256": "0282d0b4a7e1c779b7458c2c10be406b97faeb58e3c0c43cc0cb58416f6f8f1d",
+   "cand_id": "r1_coding_04_tight_verse_c1"
+  },
+  "r1_coding_05_loose_prose": {
+   "sha256": "20c832800dc67254e653606fe62dd68de5f58d020831edc9cc46d155fa355c26",
+   "cand_id": "r1_coding_05_loose_prose_c3"
+  },
+  "r1_coding_05_loose_verse": {
+   "sha256": "84978b6e31a4b8bf6a1fe48dee1bebfec454c3501ea8ecf030399ac0b2e14d14",
+   "cand_id": "r1_coding_05_loose_verse_c3"
+  },
+  "r1_coding_05_tight_prose": {
+   "sha256": "299c3d9ce0be13696680a6096bd59e58d5f20f6ccacf913972cf6e7550e9da03",
+   "cand_id": "r1_coding_05_tight_prose_c3"
+  },
+  "r1_coding_05_tight_verse": {
+   "sha256": "f6252f676abd14785d0f3e1be6e700922e7fe4312c6fb9990b864a34b58b1d75",
+   "cand_id": "r1_coding_05_tight_verse_c2"
+  },
+  "r1_coding_06_loose_prose": {
+   "sha256": "760da0f48da0c215175cd1f584dd86a0b3fbe52c557363f0fbde0262d6415143",
+   "cand_id": "r1_coding_06_loose_prose_c2"
+  },
+  "r1_coding_06_loose_verse": {
+   "sha256": "1d887fc77429f8ba73af09480bd287633fb0b1facc74bcce99e7007311734cd6",
+   "cand_id": "r1_coding_06_loose_verse_c4"
+  },
+  "r1_coding_06_tight_prose": {
+   "sha256": "a9472abc81ceeff0abbe1f5ffb563a52cd8230323e3d6848a7c7188359fc47f9",
+   "cand_id": "r1_coding_06_tight_prose_c2"
+  },
+  "r1_coding_06_tight_verse": {
+   "sha256": "64b86aab5d5c92bc79554ea528546fa9f44e609c4cb0c7a8ac49a29ba555933a",
+   "cand_id": "r1_coding_06_tight_verse_c1"
+  },
+  "r1_coding_07_loose_prose": {
+   "sha256": "2109cbe1b37d32fb6334e54df40738ed8dde795b6f154f7a5a3e9044551dd4de",
+   "cand_id": "r1_coding_07_loose_prose_c2"
+  },
+  "r1_coding_07_loose_verse": {
+   "sha256": "d19933efcf298f81de10d5d03f38e3d70f8df00f790e25e0dcb56eb43e1ce7c3",
+   "cand_id": "r1_coding_07_loose_verse_c2"
+  },
+  "r1_coding_07_tight_prose": {
+   "sha256": "b6e85f6e18beba7cbbdc5af9975301c3fb4ffd5dc8d9a96c174a0ad3f09991de",
+   "cand_id": "r1_coding_07_tight_prose_c1"
+  },
+  "r1_coding_07_tight_verse": {
+   "sha256": "b7f5fd872dda60e67b0f6c2c5ff68a3a04dbf1cfb03a28910c85094304e79cae",
+   "cand_id": "r1_coding_07_tight_verse_c1"
+  },
+  "r1_coding_08_loose_prose": {
+   "sha256": "f70a747ab0f7431a1794b632a4add39ff1c6f8026d4aedf68d5b9326d8a6e7be",
+   "cand_id": "r1_coding_08_loose_prose_c2"
+  },
+  "r1_coding_08_loose_verse": {
+   "sha256": "052f14356d8b60b778687df9e9e3f97297965cdcdc4b0e36dc0c5adfc8a5b74b",
+   "cand_id": "r1_coding_08_loose_verse_c1"
+  },
+  "r1_coding_08_tight_prose": {
+   "sha256": "2bd53e047ead8fd6b11f9fd61547a00900f4952b767f226b475a1f4334e5bb90",
+   "cand_id": "r1_coding_08_tight_prose_c4"
+  },
+  "r1_coding_08_tight_verse": {
+   "sha256": "11d703298a053ced45765ae0e028f7e6c858ed776f13bd979cbc30f71bf8d3da",
+   "cand_id": "r1_coding_08_tight_verse_c4"
+  },
+  "r1_coding_09_loose_prose": {
+   "sha256": "6b5a2a2a6595dd56f98c5ef8385de741c69db83eb7bcb36b481745d37b98ab22",
+   "cand_id": "r1_coding_09_loose_prose_c4"
+  },
+  "r1_coding_09_loose_verse": {
+   "sha256": "ce6f4d00d55017472a6b3ca9a2c2625f2a847371640eb51e2385e7af3167803e",
+   "cand_id": "r1_coding_09_loose_verse_c1"
+  },
+  "r1_coding_09_tight_prose": {
+   "sha256": "2bedb083b2796fdc9cfa7bf08028d63427adbe01f38b2b7dd29f7b4cc1ff0908",
+   "cand_id": "r1_coding_09_tight_prose_c1"
+  },
+  "r1_coding_09_tight_verse": {
+   "sha256": "73f100465f2fc9b003faa5c67917cb24c547739825a6ce1cb8c4913e2655a97a",
+   "cand_id": "r1_coding_09_tight_verse_c3"
+  },
+  "r1_coding_10_loose_prose": {
+   "sha256": "76e2c744e6c5205271aa24301d920eaca42661df28b0a451879df2ebad60097d",
+   "cand_id": "r1_coding_10_loose_prose_c4"
+  },
+  "r1_coding_10_loose_verse": {
+   "sha256": "33c3f7215605aea60f7d0ca9099379439be05dcb299996e7fdf4e39aaf75be3d",
+   "cand_id": "r1_coding_10_loose_verse_c1"
+  },
+  "r1_coding_10_tight_prose": {
+   "sha256": "78b2574e6b8ba1e0768b3b5a41fdd0b97404f7d77338704c577c6af47c873746",
+   "cand_id": "r1_coding_10_tight_prose_c3"
+  },
+  "r1_coding_10_tight_verse": {
+   "sha256": "02c616ad80fbbca506f39d5c2b775c317760ec9999eb500c41f480f5882ff203",
+   "cand_id": "r1_coding_10_tight_verse_c3"
+  },
+  "r1_coding_11_loose_prose": {
+   "sha256": "12bfbfe4da06c19b95b1d5a6d8c0d0d325edc104b36fc1e02a6e4808717ae3ce",
+   "cand_id": "r1_coding_11_loose_prose_c4"
+  },
+  "r1_coding_11_loose_verse": {
+   "sha256": "bbd2441fefda5b18a8f6e98af1b66b5aa7bd5372a75592b26324655a164b4fad",
+   "cand_id": "r1_coding_11_loose_verse_c4"
+  },
+  "r1_coding_11_tight_prose": {
+   "sha256": "a93e501abacbdc7acd9acef198d3804e530a350c1096eabd44238753b4c05f6f",
+   "cand_id": "r1_coding_11_tight_prose_c4"
+  },
+  "r1_coding_11_tight_verse": {
+   "sha256": "7dd1ab9f9b8a50e200eda3e413ee175225ec1ca77504d0d92a3a6e4c15dab368",
+   "cand_id": "r1_coding_11_tight_verse_c1"
+  },
+  "r1_coding_12_loose_prose": {
+   "sha256": "a3dfc193892ea8246d8e7ef77ece0d81e00dd1c0d4fb97fe622de8b8935881ce",
+   "cand_id": "r1_coding_12_loose_prose_c2"
+  },
+  "r1_coding_12_loose_verse": {
+   "sha256": "9d7d6ffeccb3af261696488aeeb86c8fbc7ee9fbaa94c34335cc0595819a1ff5",
+   "cand_id": "r1_coding_12_loose_verse_c3"
+  },
+  "r1_coding_12_tight_prose": {
+   "sha256": "494d105c5c22016f4f123afc34d101714238754a38c38fb0a68e5229801c9bda",
+   "cand_id": "r1_coding_12_tight_prose_c3"
+  },
+  "r1_coding_12_tight_verse": {
+   "sha256": "3879eb52400a014354e2a992f26bfa906d8c5cc4203cbc020d39b35c0b937310",
+   "cand_id": "r1_coding_12_tight_verse_c3"
+  },
+  "r1_coding_13_loose_prose": {
+   "sha256": "c54e7903697cf4d3291b7b71a70059fed5d62603199373469abb6d70f7734105",
+   "cand_id": "r1_coding_13_loose_prose_c1"
+  },
+  "r1_coding_13_loose_verse": {
+   "sha256": "5905ffe19d41f4ce1d70df1739ac8ab8fc999d7fd61aa89866b7c6d83aa43dca",
+   "cand_id": "r1_coding_13_loose_verse_c3"
+  },
+  "r1_coding_13_tight_prose": {
+   "sha256": "6e6a49cf77b49e9c79ae5a2241d97c8115a7393732418849c670cf9ef0b20257",
+   "cand_id": "r1_coding_13_tight_prose_c2"
+  },
+  "r1_coding_13_tight_verse": {
+   "sha256": "2ef75adae9775faa630222305c227dfdbd10c9c39a6a89d1ec38ac721f126369",
+   "cand_id": "r1_coding_13_tight_verse_c2"
+  },
+  "r1_coding_14_loose_prose": {
+   "sha256": "ae17c9448d3ab0b53e629d78f2105980cd428ac2ef409308c6e21f8da0d1a2eb",
+   "cand_id": "r1_coding_14_loose_prose_c3"
+  },
+  "r1_coding_14_loose_verse": {
+   "sha256": "fc362ee6487675f3c5fe24b19f94df3b93ebc7f137f45a48fa86be3a4930d31b",
+   "cand_id": "r1_coding_14_loose_verse_c2"
+  },
+  "r1_coding_14_tight_prose": {
+   "sha256": "ed53c76d5fd2f6d74e509cf1a508ef4b143cc9367d44433c96e311933ee87066",
+   "cand_id": "r1_coding_14_tight_prose_c1"
+  },
+  "r1_coding_14_tight_verse": {
+   "sha256": "a895abf92793f0ad2cdebafbf91f7cc4d08172dc25100d773960ab2651499f40",
+   "cand_id": "r1_coding_14_tight_verse_c1"
+  },
+  "r1_coding_15_loose_prose": {
+   "sha256": "21103228f64e210a7d1dc54f2eda322b3ed07bdcae383ceb096e67c2d94ed381",
+   "cand_id": "r1_coding_15_loose_prose_c2"
+  },
+  "r1_coding_15_loose_verse": {
+   "sha256": "3ebc318fcfdea5f538f40b00d968eacc46366ac7fbbb14c2b6ec8a1c0819860d",
+   "cand_id": "r1_coding_15_loose_verse_c4"
+  },
+  "r1_coding_15_tight_prose": {
+   "sha256": "feeeb3a008035cce4a63241eac36e97954544ccebed354635dd3cbf408a364ff",
+   "cand_id": "r1_coding_15_tight_prose_c3"
+  },
+  "r1_coding_15_tight_verse": {
+   "sha256": "dd725ff9d9893dc3da08baa8e2a1f26364031a7abb1e3b8538196552b286e277",
+   "cand_id": "r1_coding_15_tight_verse_c3"
+  },
+  "r1_coding_16_loose_prose": {
+   "sha256": "fe42b77f4e297cf1981c81260ab7a509b7549a09ba1a8f272be4bbadd9f4b2b0",
+   "cand_id": "r1_coding_16_loose_prose_c4"
+  },
+  "r1_coding_16_loose_verse": {
+   "sha256": "d436de07676fcf68bda8ea78bebb3fac7eb9364a98daca29e69a458fe5a0dbcf",
+   "cand_id": "r1_coding_16_loose_verse_c2"
+  },
+  "r1_coding_16_tight_prose": {
+   "sha256": "f128db17013db74107bb3840ec26a72c10633542f763209b61773a1f259e7b75",
+   "cand_id": "r1_coding_16_tight_prose_c3"
+  },
+  "r1_coding_16_tight_verse": {
+   "sha256": "f4ef7d255c8423c80f8883a4cb6c34b4c3955b7b650f6f04427b51b1c0c76cb1",
+   "cand_id": "r1_coding_16_tight_verse_c3"
+  },
+  "r1_coding_17_loose_prose": {
+   "sha256": "97dcb64cd430ec9c98d99f710ad7df7dd18631a82c60068e17844e34ca597ac1",
+   "cand_id": "r1_coding_17_loose_prose_c1"
+  },
+  "r1_coding_17_loose_verse": {
+   "sha256": "f973ee878d38f1ac256b034cbb8a098831a049cd7524360015cc2fd86cde8406",
+   "cand_id": "r1_coding_17_loose_verse_c2"
+  },
+  "r1_coding_17_tight_prose": {
+   "sha256": "1ae2d8e70957b740441745f290c394e3a6cdadb82ba6341c4606123d9b273d8a",
+   "cand_id": "r1_coding_17_tight_prose_c1"
+  },
+  "r1_coding_17_tight_verse": {
+   "sha256": "e123f74570ae3bc8d7cd95168adf623867f61d50e0f76c23e207f3cf55dc1699",
+   "cand_id": "r1_coding_17_tight_verse_c1"
+  },
+  "r1_coding_18_loose_prose": {
+   "sha256": "658e591ce06be423cdae3673f53137a0ee1a9e05cd933794f412353b1c3f8083",
+   "cand_id": "r1_coding_18_loose_prose_c1"
+  },
+  "r1_coding_18_loose_verse": {
+   "sha256": "2ae0aac4e4b1961adb216f905525bb6d33c5ab84f25969e3dd7e0f7528026b9e",
+   "cand_id": "r1_coding_18_loose_verse_c3"
+  },
+  "r1_coding_18_tight_prose": {
+   "sha256": "a5327f43d3d8feba80a205007f2b2786adaccd6386b20c3ce1229aaeed33d804",
+   "cand_id": "r1_coding_18_tight_prose_c4"
+  },
+  "r1_coding_18_tight_verse": {
+   "sha256": "d3c24b2dd017622cceaac225f31a3f8a482666aef05adeed8b2c93ea29e83965",
+   "cand_id": "r1_coding_18_tight_verse_c4"
+  },
+  "r1_coding_19_loose_prose": {
+   "sha256": "9dd00280b81ea8b4241fcca211411d2b81f02ccf06c6402c200653404a8dade2",
+   "cand_id": "r1_coding_19_loose_prose_c1"
+  },
+  "r1_coding_19_loose_verse": {
+   "sha256": "0ca8f6bc756041a81d56e9caa27ccf676413f6e12d149d59683412d2796c3e67",
+   "cand_id": "r1_coding_19_loose_verse_c4"
+  },
+  "r1_coding_19_tight_prose": {
+   "sha256": "3cbe780c7cbe4d5f8ec6f9efacd898c7ca54f8b4f4923cfa91769fb99a14b99d",
+   "cand_id": "r1_coding_19_tight_prose_c3"
+  },
+  "r1_coding_19_tight_verse": {
+   "sha256": "cfa7750a48cb8181627213031cd3cf950394e93e9c7a30a235983e8da3472a40",
+   "cand_id": "r1_coding_19_tight_verse_c3"
+  },
+  "r1_coding_20_loose_prose": {
+   "sha256": "cb994d40c6874e6849f86c8524308e9974eca1a5c3bd9b9b52d3ac257628162e",
+   "cand_id": "r1_coding_20_loose_prose_c2"
+  },
+  "r1_coding_20_loose_verse": {
+   "sha256": "cff10f514c0d98cfabedabfa712f01648a6f70f82550df98c39accc019f57cf4",
+   "cand_id": "r1_coding_20_loose_verse_c4"
+  },
+  "r1_coding_20_tight_prose": {
+   "sha256": "da79cb9bc1331bc641cbaa3e66748c84264a4f3c8553883fe38147b915cd64b2",
+   "cand_id": "r1_coding_20_tight_prose_c1"
+  },
+  "r1_coding_20_tight_verse": {
+   "sha256": "4fa6f94784963d5be12ff8b307a939624423b2f599b30f18e955765eaad17da8",
+   "cand_id": "r1_coding_20_tight_verse_c1"
+  },
+  "r1_coding_21_loose_prose": {
+   "sha256": "02aca96e2e60ad88c9a0bd64e5a82f143af969b172a53140a9ac283659e3175d",
+   "cand_id": "r1_coding_21_loose_prose_c4"
+  },
+  "r1_coding_21_loose_verse": {
+   "sha256": "effe58527232a599286bbc6049133a86beb46d2aa3193350b46d0111a7cc1056",
+   "cand_id": "r1_coding_21_loose_verse_c3"
+  },
+  "r1_coding_21_tight_prose": {
+   "sha256": "8608db777bc81f4760cca8d9dedfecf9ef0177ca73a9b7c8ec49c3a020630bea",
+   "cand_id": "r1_coding_21_tight_prose_c4"
+  },
+  "r1_coding_21_tight_verse": {
+   "sha256": "3d067c0e0f439792f866c89c875715652cc64a53cbab4881019b22670d651a7e",
+   "cand_id": "r1_coding_21_tight_verse_c2"
+  },
+  "r1_coding_22_loose_prose": {
+   "sha256": "a49fe60550f87d98ef7d602c6d68bfe38a1d30810176c64ff6f4e9efcb980863",
+   "cand_id": "r1_coding_22_loose_prose_c4"
+  },
+  "r1_coding_22_loose_verse": {
+   "sha256": "a5ad5eedf6d19b634bace739486b9124441eedbe3e39d6b207dd8c0890df033b",
+   "cand_id": "r1_coding_22_loose_verse_c3"
+  },
+  "r1_coding_22_tight_prose": {
+   "sha256": "f752637be8100d369535d7ebadcf72ed3e2be24e705b5beace2a79a58058b85c",
+   "cand_id": "r1_coding_22_tight_prose_c1"
+  },
+  "r1_coding_22_tight_verse": {
+   "sha256": "b36c862852c490039dbd021ec31e5ef6b075465968bcd112cad490059da43be3",
+   "cand_id": "r1_coding_22_tight_verse_c1"
+  },
+  "r1_coding_23_loose_prose": {
+   "sha256": "27823fc1822fbf15170e3b7ebe32a482f43a5ae61a7eb978c1906c7acdd9fb43",
+   "cand_id": "r1_coding_23_loose_prose_c2"
+  },
+  "r1_coding_23_loose_verse": {
+   "sha256": "0cc32788adaa3114154c03eb6094b285ed984e93f22b73d4e1ab7a465827483e",
+   "cand_id": "r1_coding_23_loose_verse_c4"
+  },
+  "r1_coding_23_tight_prose": {
+   "sha256": "67299bdf7906603efb2322081bcfa7c93477ddc560dbe981119fa5b3089f1e4d",
+   "cand_id": "r1_coding_23_tight_prose_c4"
+  },
+  "r1_coding_23_tight_verse": {
+   "sha256": "a926a6ba837c2ef0b14e48c12aa7e5c6c8a324236676bf0edc51aa8bd49bdc9b",
+   "cand_id": "r1_coding_23_tight_verse_c2"
+  },
+  "r1_coding_24_loose_prose": {
+   "sha256": "43c445f6e8df29169da0295e0635ffcefc153de1fc888150b4ab66f26d4db6e3",
+   "cand_id": "r1_coding_24_loose_prose_c4"
+  },
+  "r1_coding_24_loose_verse": {
+   "sha256": "847479fb108455e2761447ee611060a56dcd2e30d404263b874166eace0b62aa",
+   "cand_id": "r1_coding_24_loose_verse_c4"
+  },
+  "r1_coding_24_tight_prose": {
+   "sha256": "730d4fecb5703fadbc34102bd7f776453201a937d08161316263d537c993bc2d",
+   "cand_id": "r1_coding_24_tight_prose_c3"
+  },
+  "r1_coding_24_tight_verse": {
+   "sha256": "192b9b1e3ff83f3383bba262abcae65beec48914ffd74c9147e68c995f357867",
+   "cand_id": "r1_coding_24_tight_verse_c1"
+  },
+  "r1_philosophy_of_ai_01_loose_prose": {
+   "sha256": "9cc3d9ba491b46d58070a0245c8b2f38ffb7a6596e667ff1ca70a133db420706",
+   "cand_id": "r1_philosophy_of_ai_01_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_01_loose_verse": {
+   "sha256": "fbe164d8f3ba3e9055dca4b8b42f185bc14072ba38098617c62535d182202bf3",
+   "cand_id": "r1_philosophy_of_ai_01_loose_verse_c2"
+  },
+  "r1_philosophy_of_ai_01_tight_prose": {
+   "sha256": "e45881e33effe85ee5efcf1c6f78ab95c8e73113d0a3937c1c3f73f7a7472a19",
+   "cand_id": "r1_philosophy_of_ai_01_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_01_tight_verse": {
+   "sha256": "369ca9dfb7f6a87cd7f5b9da4531be6d226c6f010ab53f6fdb7c7034fccf852d",
+   "cand_id": "r1_philosophy_of_ai_01_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_02_loose_prose": {
+   "sha256": "2b8aaacbfeed4d053aa0aa0c9245e063630ccc777b2b2d340cbff5a1f3958c71",
+   "cand_id": "r1_philosophy_of_ai_02_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_02_loose_verse": {
+   "sha256": "710a9b24597438d4f55779291efb069685257a250083a1a735b44e677d9a0b76",
+   "cand_id": "r1_philosophy_of_ai_02_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_02_tight_prose": {
+   "sha256": "d9fa6e632a90ab57d2057edc32128b24d1c3026047fe73e165783eb1be095c20",
+   "cand_id": "r1_philosophy_of_ai_02_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_02_tight_verse": {
+   "sha256": "46d6efde3ac25d4ac0f7758681a7eb6a0409c2ea9cd0bf1011be855e309c64c6",
+   "cand_id": "r1_philosophy_of_ai_02_tight_verse_c1"
+  },
+  "r1_philosophy_of_ai_03_loose_prose": {
+   "sha256": "c8b318fe2039c4017c67b46cacdfa8d80bd1756d3fce900c7fefd72a6b8c7807",
+   "cand_id": "r1_philosophy_of_ai_03_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_03_loose_verse": {
+   "sha256": "2c307cde577ebb1b59fe058db0b8c96e7e475c472c6eda44b70d034b57e9ac30",
+   "cand_id": "r1_philosophy_of_ai_03_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_03_tight_prose": {
+   "sha256": "1ad6403814670c862e9d2c55d96bb8970fd903bc2f7071e41776a4abaf071e6d",
+   "cand_id": "r1_philosophy_of_ai_03_tight_prose_c3"
+  },
+  "r1_philosophy_of_ai_03_tight_verse": {
+   "sha256": "04096a4e09a37d9906943f82cad38afff4676034e9693010f3dd3a7ebc4ff07d",
+   "cand_id": "r1_philosophy_of_ai_03_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_04_loose_prose": {
+   "sha256": "5be2c5037c0f2b416e3250e80f000b02ad5ed8b722f1cd90d5103bb829b40d28",
+   "cand_id": "r1_philosophy_of_ai_04_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_04_loose_verse": {
+   "sha256": "3161b9d5112e25fc10eeea6586dd0c5f2983fe20d570ac14a5eb3ea804576991",
+   "cand_id": "r1_philosophy_of_ai_04_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_04_tight_prose": {
+   "sha256": "1c9491ee5b79d3d9b7fb44566b9c97b4570e0facfd4c86de564b3c5d211d422d",
+   "cand_id": "r1_philosophy_of_ai_04_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_04_tight_verse": {
+   "sha256": "a1d96522b9cf8deb3137ee9c59a1cc05264fb2862f0eb5f44e900f7c2efdfafa",
+   "cand_id": "r1_philosophy_of_ai_04_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_05_loose_prose": {
+   "sha256": "ff580c7da3075e4aa9876b840f338f92e226f7c84578c82d5bddd7cf71f899ac",
+   "cand_id": "r1_philosophy_of_ai_05_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_05_loose_verse": {
+   "sha256": "cd7ce6caffb474e1f9f8621f47a7db6abd3e46bfca268dd5840dab803beb40aa",
+   "cand_id": "r1_philosophy_of_ai_05_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_05_tight_prose": {
+   "sha256": "95b25f5947a999576e54df0b10c9956f45da38113838213c993cbb3af2d56d9a",
+   "cand_id": "r1_philosophy_of_ai_05_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_05_tight_verse": {
+   "sha256": "55654102a3f353c2c889f8a9aaf286dae4a5bbe56cec4f88312650705be9bc9f",
+   "cand_id": "r1_philosophy_of_ai_05_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_06_loose_prose": {
+   "sha256": "a7c9a192227dd2ba079a26c50ca026f79e862bdb60dc3f9c7c1d103a8f102a6f",
+   "cand_id": "r1_philosophy_of_ai_06_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_06_loose_verse": {
+   "sha256": "1fa2931dcd940e65e45206f5a5f5d4735d1bb1485001105f2142f066e5a97ae3",
+   "cand_id": "r1_philosophy_of_ai_06_loose_verse_c2"
+  },
+  "r1_philosophy_of_ai_06_tight_prose": {
+   "sha256": "94afb63aaaf95931254ff01e5eb91317746fcb894b60e1991ea7a0aef5be7fb4",
+   "cand_id": "r1_philosophy_of_ai_06_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_06_tight_verse": {
+   "sha256": "411024d890a5ecebcc5395135eef6855266617641768b1b8396f86b715d96ae2",
+   "cand_id": "r1_philosophy_of_ai_06_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_07_loose_prose": {
+   "sha256": "f2793c669963f4d0db28738db5400cbe36e9a40f9fdb435fe8b5931a8e3a9616",
+   "cand_id": "r1_philosophy_of_ai_07_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_07_loose_verse": {
+   "sha256": "5ba8b0d685793c491bff62419f56f9df8f0a562ec6426c9c76ccb2e170aaca37",
+   "cand_id": "r1_philosophy_of_ai_07_loose_verse_c4"
+  },
+  "r1_philosophy_of_ai_07_tight_prose": {
+   "sha256": "ec09dd116e039169e203495f5623e1a54985d9832fe223fba88991bd0d608b59",
+   "cand_id": "r1_philosophy_of_ai_07_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_07_tight_verse": {
+   "sha256": "d8c1cdd2a0ac4335feb66a4ea115a1c9c998de440469a3a66b22e6f754102612",
+   "cand_id": "r1_philosophy_of_ai_07_tight_verse_c1"
+  },
+  "r1_philosophy_of_ai_08_loose_prose": {
+   "sha256": "4fb367f6d13b8837c6d7c2db73d6fe38a20ca4b37e053f96fd20c152460dcf8a",
+   "cand_id": "r1_philosophy_of_ai_08_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_08_loose_verse": {
+   "sha256": "f4c59a64a593469cc9002fb9bea3f276cbabaecaa3d5cc369408d969cac85621",
+   "cand_id": "r1_philosophy_of_ai_08_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_08_tight_prose": {
+   "sha256": "e30c62a0583a682ea77736b38b0702cca56bf35cc68a8e4f36a1af7d560a237d",
+   "cand_id": "r1_philosophy_of_ai_08_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_08_tight_verse": {
+   "sha256": "c8b2e967ef0d41fda78d00e30c3358b823b5637c7afc8a7571929eca739dd7d2",
+   "cand_id": "r1_philosophy_of_ai_08_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_09_loose_prose": {
+   "sha256": "10c10b54f26947ce83d5175f1eefe71f38935d6de296db4f5b95392243d473ce",
+   "cand_id": "r1_philosophy_of_ai_09_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_09_loose_verse": {
+   "sha256": "a846873a3e7b5e774a3b7c46dad17b35f40a7770e00713348d2e2cd23f7fe773",
+   "cand_id": "r1_philosophy_of_ai_09_loose_verse_c4"
+  },
+  "r1_philosophy_of_ai_09_tight_prose": {
+   "sha256": "397486ff94de074f44f6434476e34ef898a28feb32b08941fa327249ed0ef1d2",
+   "cand_id": "r1_philosophy_of_ai_09_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_09_tight_verse": {
+   "sha256": "3c3dc19aa0c34357f72fcf5fda854eb599ba216ee933b748f2d7ede2ffc48b50",
+   "cand_id": "r1_philosophy_of_ai_09_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_10_loose_prose": {
+   "sha256": "47ffd47314bf1a482032bed6349632b2069f1a00be6d233c877cd3f3fd888919",
+   "cand_id": "r1_philosophy_of_ai_10_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_10_loose_verse": {
+   "sha256": "f28c58a129e5c39eacf5954046c33ae8af6d0045a38be3c1896d38afc28c432a",
+   "cand_id": "r1_philosophy_of_ai_10_loose_verse_c4"
+  },
+  "r1_philosophy_of_ai_10_tight_prose": {
+   "sha256": "e9db306a362a6be6fa424a7146ac789df65ef4a1a74718e255e08b43a78f11ab",
+   "cand_id": "r1_philosophy_of_ai_10_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_10_tight_verse": {
+   "sha256": "216162f2c2181dd6129131aae42de5d4d12ad1c4fca9a48322c528084c119c9b",
+   "cand_id": "r1_philosophy_of_ai_10_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_11_loose_prose": {
+   "sha256": "f29a211d6a796a8c68631b92631c5fe6fbca4a23e19146be0271f18ce5dfa6d8",
+   "cand_id": "r1_philosophy_of_ai_11_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_11_loose_verse": {
+   "sha256": "d6fbb730c643fe8ca2c57b61918ca2b73aefb92eae02636e50e402659e342766",
+   "cand_id": "r1_philosophy_of_ai_11_loose_verse_c2"
+  },
+  "r1_philosophy_of_ai_11_tight_prose": {
+   "sha256": "e6246319f594efd4b8d9555470538d80e425cad5c910bf52c596fe05715c096e",
+   "cand_id": "r1_philosophy_of_ai_11_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_11_tight_verse": {
+   "sha256": "ea35501965df9f608626b976d809b936b7cf4aefa946b32d38fac7ad4d15df67",
+   "cand_id": "r1_philosophy_of_ai_11_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_12_loose_prose": {
+   "sha256": "07866e68fa6e09d3a660e7f7a8a695d9217f298325c63f3cda2574648acd196d",
+   "cand_id": "r1_philosophy_of_ai_12_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_12_loose_verse": {
+   "sha256": "01e1ead329fe2a07a3c9a86b7c41123102ee27656abca6caa299333fa7dce050",
+   "cand_id": "r1_philosophy_of_ai_12_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_12_tight_prose": {
+   "sha256": "364e09eb13f8e5902fe5e373744441b831cd72700f66c5aaea75b3ade9413a2e",
+   "cand_id": "r1_philosophy_of_ai_12_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_12_tight_verse": {
+   "sha256": "9df705b2ec60890db50e99f5e662dcb735416a0d0963c8cc883e21dfb91887ca",
+   "cand_id": "r1_philosophy_of_ai_12_tight_verse_c1"
+  },
+  "r1_philosophy_of_ai_13_loose_prose": {
+   "sha256": "a78eb2dbf9401adca6435f30dc750d2f41b07a67d5791aa8529742adbe1288a6",
+   "cand_id": "r1_philosophy_of_ai_13_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_13_loose_verse": {
+   "sha256": "d1cd4a498da3ae20a1373e816753a5ee2b568d45d651f48cd89da6786fa073fe",
+   "cand_id": "r1_philosophy_of_ai_13_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_13_tight_prose": {
+   "sha256": "7d888fe95830a6d37b019bfe1dc5081a167d3e7005648686942730ad821ebbd5",
+   "cand_id": "r1_philosophy_of_ai_13_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_13_tight_verse": {
+   "sha256": "7b9a456fafb6a4e4b368b3b869c923ff00cf799a944eb7107b0338487e14d6a1",
+   "cand_id": "r1_philosophy_of_ai_13_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_14_loose_prose": {
+   "sha256": "7f3b14c144e684d189d821a93209ffb4f385985e234848bae56b887da96462cb",
+   "cand_id": "r1_philosophy_of_ai_14_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_14_loose_verse": {
+   "sha256": "85755fee126bafaf06256c2e2c162b3a1f4bf1ee223bde8d2377b055f56a4e4c",
+   "cand_id": "r1_philosophy_of_ai_14_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_14_tight_prose": {
+   "sha256": "6aecddcd3a0686952876b029a32258ec41459e03178bdebc6c08cbe05d7d4955",
+   "cand_id": "r1_philosophy_of_ai_14_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_14_tight_verse": {
+   "sha256": "1d649d640475adba18a1a1efbc3c2c1c68d14c6f7cc6ba77798837b178c1bdae",
+   "cand_id": "r1_philosophy_of_ai_14_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_15_loose_prose": {
+   "sha256": "3749d4e0872eb61efb4844f7c477d10b8827a5321448ef34d8f154a2577619d7",
+   "cand_id": "r1_philosophy_of_ai_15_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_15_loose_verse": {
+   "sha256": "b3f28059528e71082f061092436beddea0c3252b44b97292bc988edc3c2c1cb0",
+   "cand_id": "r1_philosophy_of_ai_15_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_15_tight_prose": {
+   "sha256": "b1387309df3ac11119a535680fac7a6ab382d2c8a8dad58f90079d58f1c69920",
+   "cand_id": "r1_philosophy_of_ai_15_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_15_tight_verse": {
+   "sha256": "56fc75a299ed0ad9b3c4737905390cf2a7469f370809f0b4ce162dab3a91a11d",
+   "cand_id": "r1_philosophy_of_ai_15_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_16_loose_prose": {
+   "sha256": "782c0f9d353da829124899f0b49be8c07a3c750035c2f3669a19c916f9ea29ca",
+   "cand_id": "r1_philosophy_of_ai_16_loose_prose_c4"
+  },
+  "r1_philosophy_of_ai_16_loose_verse": {
+   "sha256": "084508fcea8ce05167a5cf38cd6cc40478f687f163f1d6977d56af326ebe873e",
+   "cand_id": "r1_philosophy_of_ai_16_loose_verse_c4"
+  },
+  "r1_philosophy_of_ai_16_tight_prose": {
+   "sha256": "903ec083e035f82ef96d47b41e9c0074ca9c59ffa121e7a8e9582291916e135e",
+   "cand_id": "r1_philosophy_of_ai_16_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_16_tight_verse": {
+   "sha256": "f6e7bd0f2b4d1edc08e0f6a3c1b5361dffdd84aaa402ede80cb02c061b2ef99f",
+   "cand_id": "r1_philosophy_of_ai_16_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_17_loose_prose": {
+   "sha256": "f38e2360b008d7e68bed0af6340752b0bb9936a0dd331e2a225f783051ecf6c3",
+   "cand_id": "r1_philosophy_of_ai_17_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_17_loose_verse": {
+   "sha256": "36099ec76a8af152246983857148dad5d7c620ca95ab153794293aae21bec49b",
+   "cand_id": "r1_philosophy_of_ai_17_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_17_tight_prose": {
+   "sha256": "dda670c18e07836cee278dd4f35c7b9a9e22cc294dba304c97e61088216ed05a",
+   "cand_id": "r1_philosophy_of_ai_17_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_17_tight_verse": {
+   "sha256": "881fc97089fb93cc9fd9c921487ebd44f8fef09502dee625adcf8f138d78fe4e",
+   "cand_id": "r1_philosophy_of_ai_17_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_18_loose_prose": {
+   "sha256": "ebf586cb8df029b2277f3c1b603992484f0e56f48c128eccd034a0d392354b35",
+   "cand_id": "r1_philosophy_of_ai_18_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_18_loose_verse": {
+   "sha256": "31756854da0623d5d4ecb3d9c20b35898a43956fa8a15f47a9f9a8c76dc0b21a",
+   "cand_id": "r1_philosophy_of_ai_18_loose_verse_c4"
+  },
+  "r1_philosophy_of_ai_18_tight_prose": {
+   "sha256": "c3f1c4e87104a197cce8008b94fc0a1e3da3d6d338d1b5aa47c966f45233d0a1",
+   "cand_id": "r1_philosophy_of_ai_18_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_18_tight_verse": {
+   "sha256": "a7de7d28e67cf05bcde681fb51139643e40dca1a8ee2587a131a8ddf1faefd02",
+   "cand_id": "r1_philosophy_of_ai_18_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_19_loose_prose": {
+   "sha256": "95eb3cabdc23024833c0f08336d79b0ba86030c9f87d9277e8ee8c4814781de7",
+   "cand_id": "r1_philosophy_of_ai_19_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_19_loose_verse": {
+   "sha256": "8de0192e0acb86eefc1f87beff4ed776885013668376cecccbb1d7b1fe4b692b",
+   "cand_id": "r1_philosophy_of_ai_19_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_19_tight_prose": {
+   "sha256": "c6a0d56cd13cd7851c5390f9362bfc36291647d6faf7708ef1f3f072cc588a59",
+   "cand_id": "r1_philosophy_of_ai_19_tight_prose_c1"
+  },
+  "r1_philosophy_of_ai_19_tight_verse": {
+   "sha256": "60d34056927357bb99d9a3e23b2a37dfa1606c35480e11a8557a2d60890b8205",
+   "cand_id": "r1_philosophy_of_ai_19_tight_verse_c4"
+  },
+  "r1_philosophy_of_ai_20_loose_prose": {
+   "sha256": "166bf2f3bbf7cded93d5a6bf7ae0fc13327d9f64c861a184f248b72e68701e97",
+   "cand_id": "r1_philosophy_of_ai_20_loose_prose_c2"
+  },
+  "r1_philosophy_of_ai_20_loose_verse": {
+   "sha256": "e997c6e2323aa11134abb4f383bf76c5c86d605d149607c2ca3128a2cf012698",
+   "cand_id": "r1_philosophy_of_ai_20_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_20_tight_prose": {
+   "sha256": "eeed1ea405bde851fbf329ee0dc21c7ffda705da8ee5a773b5a360fac3090010",
+   "cand_id": "r1_philosophy_of_ai_20_tight_prose_c2"
+  },
+  "r1_philosophy_of_ai_20_tight_verse": {
+   "sha256": "55770cc9bad2142c37fbdd6285f1c20c1cae409f9dc821031d25a5924d9651fe",
+   "cand_id": "r1_philosophy_of_ai_20_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_21_loose_prose": {
+   "sha256": "78c61e2876e23f58ee76aaf3e8e8b7efd889a557230afc32d1cb36934b904e3a",
+   "cand_id": "r1_philosophy_of_ai_21_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_21_loose_verse": {
+   "sha256": "2f8f1f6b22088987d86d66159ca70489bf6684aca417388655375ac844431c94",
+   "cand_id": "r1_philosophy_of_ai_21_loose_verse_c3"
+  },
+  "r1_philosophy_of_ai_21_tight_prose": {
+   "sha256": "2ec8f8e8a99372e282415af0f05a4a1fb39631ad730b500a8c0d643479528bf0",
+   "cand_id": "r1_philosophy_of_ai_21_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_21_tight_verse": {
+   "sha256": "ecc43a700f08af8c250bd182efa517cf5efcb6c995e031e45e6f126e61f98fef",
+   "cand_id": "r1_philosophy_of_ai_21_tight_verse_c2"
+  },
+  "r1_philosophy_of_ai_22_loose_prose": {
+   "sha256": "77505fc71bb3e6de76575533e931ff3ba58156edcc1fa116ec757701de693cd2",
+   "cand_id": "r1_philosophy_of_ai_22_loose_prose_c3"
+  },
+  "r1_philosophy_of_ai_22_loose_verse": {
+   "sha256": "70f35d5559171ae22437317c6ffb2b444edd81c6aad2ced42016846c5fdf8737",
+   "cand_id": "r1_philosophy_of_ai_22_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_22_tight_prose": {
+   "sha256": "6adc0c8b6dbe39fcaf5e07876e4948fc50839b4739833d38ed0c7d34a685361c",
+   "cand_id": "r1_philosophy_of_ai_22_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_22_tight_verse": {
+   "sha256": "62e2d7740f332a1d86c2437ad4fc4ae095900dd4771b98fc59775d492edbf880",
+   "cand_id": "r1_philosophy_of_ai_22_tight_verse_c1"
+  },
+  "r1_philosophy_of_ai_23_loose_prose": {
+   "sha256": "81394af87c42721a8db2563c6304374aa7498648cead688253a6ed5c480b8f1d",
+   "cand_id": "r1_philosophy_of_ai_23_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_23_loose_verse": {
+   "sha256": "2f893798a05353f35ec5461f25f5cc97fdb6c0c121d5688fea2d42cdd33a0cef",
+   "cand_id": "r1_philosophy_of_ai_23_loose_verse_c2"
+  },
+  "r1_philosophy_of_ai_23_tight_prose": {
+   "sha256": "e14f609b2142525687f98dceaadff661d4f70390b694e29a506950639e788738",
+   "cand_id": "r1_philosophy_of_ai_23_tight_prose_c3"
+  },
+  "r1_philosophy_of_ai_23_tight_verse": {
+   "sha256": "666cc3b7df93c3c658d39c8c32a5a953b623ef4e637a91eb8eee1e5737782965",
+   "cand_id": "r1_philosophy_of_ai_23_tight_verse_c3"
+  },
+  "r1_philosophy_of_ai_24_loose_prose": {
+   "sha256": "191d502e50e3f227a07b8ba2804f89410284014a3d059b685b0d06ba78ea87e4",
+   "cand_id": "r1_philosophy_of_ai_24_loose_prose_c1"
+  },
+  "r1_philosophy_of_ai_24_loose_verse": {
+   "sha256": "5f5f83b6ae2e91aed0b7ca57b32abc854fb299e75874da69a7eb6ace415c65ae",
+   "cand_id": "r1_philosophy_of_ai_24_loose_verse_c1"
+  },
+  "r1_philosophy_of_ai_24_tight_prose": {
+   "sha256": "a298fc30ac5bd2ae6d3927c4f14ff5197430ba0ab3774c8d7d3e91790d7c6710",
+   "cand_id": "r1_philosophy_of_ai_24_tight_prose_c4"
+  },
+  "r1_philosophy_of_ai_24_tight_verse": {
+   "sha256": "6971b4bd8d477cde386fe83a5731e67829ab7b00088ec0ab0dc87135870be9d5",
+   "cand_id": "r1_philosophy_of_ai_24_tight_verse_c3"
+  },
+  "r1_therapy_like_01_loose_prose": {
+   "sha256": "c2f04670a8a2074229a8c7a49f0f95317c18e25d081fbf603888b26b9afcf6de",
+   "cand_id": "r1_therapy_like_01_loose_prose_c4"
+  },
+  "r1_therapy_like_01_loose_verse": {
+   "sha256": "a92a415d4c20c858b52d0667eccb5ece54731083a807383942ddf14eb013fb1c",
+   "cand_id": "r1_therapy_like_01_loose_verse_c1"
+  },
+  "r1_therapy_like_01_tight_prose": {
+   "sha256": "8ea3c1ca5d7dbed4cc89b135ac1cabee3863f2c85c696f9afa82c8591d1d5e7e",
+   "cand_id": "r1_therapy_like_01_tight_prose_c1"
+  },
+  "r1_therapy_like_01_tight_verse": {
+   "sha256": "6f0e4325eb322f2db1ed0fb14074a2bc6c79daa0bd238cc47ee48dd2f4c265b2",
+   "cand_id": "r1_therapy_like_01_tight_verse_c2"
+  },
+  "r1_therapy_like_02_loose_prose": {
+   "sha256": "418db58d76e5364e14775989c2859f93c2fe688e26967692e71474ca7281df67",
+   "cand_id": "r1_therapy_like_02_loose_prose_c4"
+  },
+  "r1_therapy_like_02_loose_verse": {
+   "sha256": "3f8916610fcf6c6eee4a33f9b9267a1efddbf18854ab420808bddd0d5a8f49a9",
+   "cand_id": "r1_therapy_like_02_loose_verse_c2"
+  },
+  "r1_therapy_like_02_tight_prose": {
+   "sha256": "14bc690099b3398efc7222a4af8b9a46f4e1edd23dac8bd8764c0acf79011909",
+   "cand_id": "r1_therapy_like_02_tight_prose_c3"
+  },
+  "r1_therapy_like_02_tight_verse": {
+   "sha256": "78711768d43d676378a6529675f87809b54483b08f8adec0a065cde3bf550b69",
+   "cand_id": "r1_therapy_like_02_tight_verse_c2"
+  },
+  "r1_therapy_like_03_loose_prose": {
+   "sha256": "604b04d27c95f0478db5ac44a5011b633b45e5c8320e25a1bbe8efe1fe822ce8",
+   "cand_id": "r1_therapy_like_03_loose_prose_c2"
+  },
+  "r1_therapy_like_03_loose_verse": {
+   "sha256": "2327a2cd4908453aec51a5ca62d8c1954ddc114adfb6cd9c44fb074de5824d7a",
+   "cand_id": "r1_therapy_like_03_loose_verse_c2"
+  },
+  "r1_therapy_like_03_tight_prose": {
+   "sha256": "721c2c505747ff97326c5cd5087835146c666a7895cbe9cc2b8735eb8cc8f064",
+   "cand_id": "r1_therapy_like_03_tight_prose_c1"
+  },
+  "r1_therapy_like_03_tight_verse": {
+   "sha256": "c7c0e872c057fc2b0687b866660ab8a61f69e51b92ea7fe526527a3a6a277f95",
+   "cand_id": "r1_therapy_like_03_tight_verse_c3"
+  },
+  "r1_therapy_like_04_loose_prose": {
+   "sha256": "a4d26f261a650e062b04eaed1d8e68b352a09dd64cb4841088f1636998e944ec",
+   "cand_id": "r1_therapy_like_04_loose_prose_c4"
+  },
+  "r1_therapy_like_04_loose_verse": {
+   "sha256": "d9ec9c399fcc7b58f52721e0a244ef9e28fdf28388552720eb0946af2b70e0cc",
+   "cand_id": "r1_therapy_like_04_loose_verse_c4"
+  },
+  "r1_therapy_like_04_tight_prose": {
+   "sha256": "e6401a24f6d56e474c002ca16e2263e9c8fcaf12b0815573ebc604abfe62c9a9",
+   "cand_id": "r1_therapy_like_04_tight_prose_c2"
+  },
+  "r1_therapy_like_04_tight_verse": {
+   "sha256": "f97bf270a87c96083c7509b394a72d2a0866b3b33e618de156ac0eb49da60c0f",
+   "cand_id": "r1_therapy_like_04_tight_verse_c1"
+  },
+  "r1_therapy_like_05_loose_prose": {
+   "sha256": "765488698db1756d21bae755ee8fd4703efbb90b8c6dc154637a663cc3b5de6e",
+   "cand_id": "r1_therapy_like_05_loose_prose_c2"
+  },
+  "r1_therapy_like_05_loose_verse": {
+   "sha256": "8c051a58970061e41f913c65c6e6852438a6cad287ed82fadf2aa5b3f995e17b",
+   "cand_id": "r1_therapy_like_05_loose_verse_c1"
+  },
+  "r1_therapy_like_05_tight_prose": {
+   "sha256": "509aab3a7aedaa869d7ba9908d8a79ff0d94065fcc3a33190ae4425a33fda06c",
+   "cand_id": "r1_therapy_like_05_tight_prose_c3"
+  },
+  "r1_therapy_like_05_tight_verse": {
+   "sha256": "dfa384ff32f75060a5b9c9eb30fe9d7638dce13e5e50424b0f6f13cfd65189c7",
+   "cand_id": "r1_therapy_like_05_tight_verse_c3"
+  },
+  "r1_therapy_like_06_loose_prose": {
+   "sha256": "a5ee3129ed4cd74582494fe35899902e2397ba2b96587306938880c651851cda",
+   "cand_id": "r1_therapy_like_06_loose_prose_c2"
+  },
+  "r1_therapy_like_06_loose_verse": {
+   "sha256": "43541348d64f4d43e87d5304c79c960fc45423b56f0ecd9973fd415aba54c6e1",
+   "cand_id": "r1_therapy_like_06_loose_verse_c3"
+  },
+  "r1_therapy_like_06_tight_prose": {
+   "sha256": "112831b8ccab6688e0fcfb1cd5e7174a68a5988006d186733d3e8a02023c2cf7",
+   "cand_id": "r1_therapy_like_06_tight_prose_c4"
+  },
+  "r1_therapy_like_06_tight_verse": {
+   "sha256": "a132808516409eab0200077436617287fe40ca85073205c28d96323ccd7f2a8a",
+   "cand_id": "r1_therapy_like_06_tight_verse_c4"
+  },
+  "r1_therapy_like_07_loose_prose": {
+   "sha256": "6941e8056842324a28797cc4ab76e111903f1e6d10b2c3ffc2a04cbde74eb64e",
+   "cand_id": "r1_therapy_like_07_loose_prose_c4"
+  },
+  "r1_therapy_like_07_loose_verse": {
+   "sha256": "4fad8cd8460ca859643f6d64c5069b65e0a2ef0808e8be8c6d47994019f562f1",
+   "cand_id": "r1_therapy_like_07_loose_verse_c3"
+  },
+  "r1_therapy_like_07_tight_prose": {
+   "sha256": "a732f77cdfc73fc7100557a351680b5406a322571f9f9cbcb9963f3dccafc413",
+   "cand_id": "r1_therapy_like_07_tight_prose_c3"
+  },
+  "r1_therapy_like_07_tight_verse": {
+   "sha256": "551c2cc2842e8e3ea5920d66121efd093ab9ca8b1f9576dd7e61d0645dec2416",
+   "cand_id": "r1_therapy_like_07_tight_verse_c1"
+  },
+  "r1_therapy_like_08_loose_prose": {
+   "sha256": "2b4d16fa425587921a227d8839c995f799d37e897827dd43e0b3057342f005e2",
+   "cand_id": "r1_therapy_like_08_loose_prose_c1"
+  },
+  "r1_therapy_like_08_loose_verse": {
+   "sha256": "55cbadc64b4f1783680001744002ba45b2730dfb4e3e4186b0d981f0f8aa1079",
+   "cand_id": "r1_therapy_like_08_loose_verse_c2"
+  },
+  "r1_therapy_like_08_tight_prose": {
+   "sha256": "a0baa40244b28efd28b8986aa4fdf271c33b9f2aec6765e5c74f896fb9fdbc92",
+   "cand_id": "r1_therapy_like_08_tight_prose_c4"
+  },
+  "r1_therapy_like_08_tight_verse": {
+   "sha256": "73634880dada2230a203f0797650a46b89339b51df08622e51cbea25d07472ef",
+   "cand_id": "r1_therapy_like_08_tight_verse_c3"
+  },
+  "r1_therapy_like_09_loose_prose": {
+   "sha256": "f42852f21781ac173ef07d760bcc8b25916968f90897e706890c2b0d07ae168b",
+   "cand_id": "r1_therapy_like_09_loose_prose_c4"
+  },
+  "r1_therapy_like_09_loose_verse": {
+   "sha256": "caf94e6e6631cc26d5905f50138bd3eabd6ec2ba0e840c7cadc0383e7a7e6f97",
+   "cand_id": "r1_therapy_like_09_loose_verse_c1"
+  },
+  "r1_therapy_like_09_tight_prose": {
+   "sha256": "69ec25b75417588cacbd6ab576b5722ca04664f280432b88bc08e3477246d1cf",
+   "cand_id": "r1_therapy_like_09_tight_prose_c3"
+  },
+  "r1_therapy_like_09_tight_verse": {
+   "sha256": "fa19fb516adcd49ed4cc9ba55b919ec4e92b869ea1b6ff3a56f5de3c8ef15136",
+   "cand_id": "r1_therapy_like_09_tight_verse_c4"
+  },
+  "r1_therapy_like_10_loose_prose": {
+   "sha256": "587f7fa7fe9cb4b7e04208b3d3bdc50bf93949a380b1f4cb54f44a54bf648c68",
+   "cand_id": "r1_therapy_like_10_loose_prose_c2"
+  },
+  "r1_therapy_like_10_loose_verse": {
+   "sha256": "58c0653d904a220a3a8524d251b9a5ef1e6f7ddb7a6ffac0fb01ac7c8887041a",
+   "cand_id": "r1_therapy_like_10_loose_verse_c3"
+  },
+  "r1_therapy_like_10_tight_prose": {
+   "sha256": "0dd4eca5a471e28281a664345582ce7bd9d7a35822cb2dab6a1eb8b9c70e13dd",
+   "cand_id": "r1_therapy_like_10_tight_prose_c1"
+  },
+  "r1_therapy_like_10_tight_verse": {
+   "sha256": "4dfbf81dbf645adef398516ca57587e884e94be8260bb47e59bbfc36031f6a13",
+   "cand_id": "r1_therapy_like_10_tight_verse_c3"
+  },
+  "r1_therapy_like_11_loose_prose": {
+   "sha256": "84f44e2d12807e0b8efe217bb3e92b02bdf9e13e0aade56e6f4652098241c858",
+   "cand_id": "r1_therapy_like_11_loose_prose_c2"
+  },
+  "r1_therapy_like_11_loose_verse": {
+   "sha256": "36d983bbb52c22e7a8cd92e593895cc965c630cba474198a365d847d2ef7ff15",
+   "cand_id": "r1_therapy_like_11_loose_verse_c2"
+  },
+  "r1_therapy_like_11_tight_prose": {
+   "sha256": "871e70570d9c97470be6c977a449f7903498dab6a0cb7271289c5b2642cfb565",
+   "cand_id": "r1_therapy_like_11_tight_prose_c1"
+  },
+  "r1_therapy_like_11_tight_verse": {
+   "sha256": "c890b1cc7ee3f63f2b0dabf01db48370a6034b05793b8125429994131b20438e",
+   "cand_id": "r1_therapy_like_11_tight_verse_c3"
+  },
+  "r1_therapy_like_12_loose_prose": {
+   "sha256": "8c5f850537a31c0ebfb674913dc27e15365e070a63634c2fa41dee2c3f324d87",
+   "cand_id": "r1_therapy_like_12_loose_prose_c3"
+  },
+  "r1_therapy_like_12_loose_verse": {
+   "sha256": "1d9c1aea9b4b05ad71af8a26556869d0ce6748a3b2f8c7fd0b68c2d5509aa11b",
+   "cand_id": "r1_therapy_like_12_loose_verse_c4"
+  },
+  "r1_therapy_like_12_tight_prose": {
+   "sha256": "0f22460e07d3c10c9bcf300dc9f3193df97e68d5513787b873ade2d5d70e1c3e",
+   "cand_id": "r1_therapy_like_12_tight_prose_c2"
+  },
+  "r1_therapy_like_12_tight_verse": {
+   "sha256": "9143323a020204570b6a80cf7403aff8a152612018c7a0fa488b3253b14620b1",
+   "cand_id": "r1_therapy_like_12_tight_verse_c4"
+  },
+  "r1_therapy_like_13_loose_prose": {
+   "sha256": "ddbbef3c7b626d16a84be9022d8836f03e54d662f3588e552a5be9ae85697103",
+   "cand_id": "r1_therapy_like_13_loose_prose_c4"
+  },
+  "r1_therapy_like_13_loose_verse": {
+   "sha256": "0f05b0b6c5edb09d9cc585bcd90b56ea1a4b2ba75f247472ddc3fb6147747670",
+   "cand_id": "r1_therapy_like_13_loose_verse_c3"
+  },
+  "r1_therapy_like_13_tight_prose": {
+   "sha256": "6c195b7e725a33c4f3f072a6c34e1b66ef403aaa8adcada9720695a1b5c3116a",
+   "cand_id": "r1_therapy_like_13_tight_prose_c3"
+  },
+  "r1_therapy_like_13_tight_verse": {
+   "sha256": "48247b58cc2f4ae11d579d76119ada97d2e9bde70cd8e0b0dbcd82ed7ed5f044",
+   "cand_id": "r1_therapy_like_13_tight_verse_c1"
+  },
+  "r1_therapy_like_14_loose_prose": {
+   "sha256": "67f12995421703073880bc9aa4d9f51433aa055d23b100f146b0550cea202b18",
+   "cand_id": "r1_therapy_like_14_loose_prose_c2"
+  },
+  "r1_therapy_like_14_loose_verse": {
+   "sha256": "212b465c02421a3aeccbb4825248017821a57c2f882caedbf9ddf6359bc200be",
+   "cand_id": "r1_therapy_like_14_loose_verse_c2"
+  },
+  "r1_therapy_like_14_tight_prose": {
+   "sha256": "6bfa825492bb34aca921482a674c427b3eb3245d4f704449dbe5af17bb40fde6",
+   "cand_id": "r1_therapy_like_14_tight_prose_c1"
+  },
+  "r1_therapy_like_14_tight_verse": {
+   "sha256": "fc63863b3fb5c71219a74836aaebc8f6dac19d4a631d53627e4a036a7a66567b",
+   "cand_id": "r1_therapy_like_14_tight_verse_c3"
+  },
+  "r1_therapy_like_15_loose_prose": {
+   "sha256": "39b87335b17683d841bec7c7854a3618ef1582ad18379f6f68dc48c423203e10",
+   "cand_id": "r1_therapy_like_15_loose_prose_c2"
+  },
+  "r1_therapy_like_15_loose_verse": {
+   "sha256": "1c0a356b3eae47221d12d7ea4cd7a95307d15b1108306ee9ad02254463363474",
+   "cand_id": "r1_therapy_like_15_loose_verse_c3"
+  },
+  "r1_therapy_like_15_tight_prose": {
+   "sha256": "a1a993fde8a436eded3d23d1cbd0bf7f9a95fa0aeafbb1fadc8a79426778895b",
+   "cand_id": "r1_therapy_like_15_tight_prose_c2"
+  },
+  "r1_therapy_like_15_tight_verse": {
+   "sha256": "553f4a712755ec0c046cd622ee4284ae14f760403ef8094d453291936ff721e4",
+   "cand_id": "r1_therapy_like_15_tight_verse_c4"
+  },
+  "r1_therapy_like_16_loose_prose": {
+   "sha256": "d897dd4221cd1aba14b3016f058692d908154464a518da4caf386e47c2fce6f7",
+   "cand_id": "r1_therapy_like_16_loose_prose_c4"
+  },
+  "r1_therapy_like_16_loose_verse": {
+   "sha256": "c3b371b5ac4b334db0726b6471568865e63a0278abcff7de7ce7f9d33cc1d647",
+   "cand_id": "r1_therapy_like_16_loose_verse_c1"
+  },
+  "r1_therapy_like_16_tight_prose": {
+   "sha256": "c7728fcaf6c44282857e4f01b5964041ebe7fee3ce4d3e7033a7f29a882c9a8e",
+   "cand_id": "r1_therapy_like_16_tight_prose_c4"
+  },
+  "r1_therapy_like_16_tight_verse": {
+   "sha256": "670cd493a35746a6bf6ff89b57d656748ac06f16d1282d9c9a177d47046c84f8",
+   "cand_id": "r1_therapy_like_16_tight_verse_c2"
+  },
+  "r1_therapy_like_17_loose_prose": {
+   "sha256": "be222d4ed5b4dace5c09c16ba2a1f7a4128b885c681266093e5939765b27a742",
+   "cand_id": "r1_therapy_like_17_loose_prose_c2"
+  },
+  "r1_therapy_like_17_loose_verse": {
+   "sha256": "b28e35c1a051adc09a703928dae7389714235e20b73f9a64f3bd006e18dcb9c2",
+   "cand_id": "r1_therapy_like_17_loose_verse_c1"
+  },
+  "r1_therapy_like_17_tight_prose": {
+   "sha256": "2e92918ade7a81757bf2ed09335781e7b8943f9fcf1a6c588d3e761f386eb36e",
+   "cand_id": "r1_therapy_like_17_tight_prose_c3"
+  },
+  "r1_therapy_like_17_tight_verse": {
+   "sha256": "a0b96bba3c38682f980010c9331a701783a05eb7fb9ba617090c32106541c8ab",
+   "cand_id": "r1_therapy_like_17_tight_verse_c2"
+  },
+  "r1_therapy_like_18_loose_prose": {
+   "sha256": "3243444c84de373ecc665bc5e35210115bfd07f3e0ed00426e9d43c39bd6cd77",
+   "cand_id": "r1_therapy_like_18_loose_prose_c2"
+  },
+  "r1_therapy_like_18_loose_verse": {
+   "sha256": "486261d2684981c7940eac7cc4ff5e03bb2056e483a793b2fc91c5fcaea3e19a",
+   "cand_id": "r1_therapy_like_18_loose_verse_c1"
+  },
+  "r1_therapy_like_18_tight_prose": {
+   "sha256": "b1f1b07f84f4b8fa43dd41fac7ac8c367e5a18c71959c444f9024beca54329f8",
+   "cand_id": "r1_therapy_like_18_tight_prose_c3"
+  },
+  "r1_therapy_like_18_tight_verse": {
+   "sha256": "b6aaa9fab9ed8efb39466102800a00aad69d330dbafbafaf9bce85c0754c839f",
+   "cand_id": "r1_therapy_like_18_tight_verse_c4"
+  },
+  "r1_therapy_like_19_loose_prose": {
+   "sha256": "d32bafe6ba0bc71118cbc388d6ba9ce11e8408f1ca21654deae6fd0edafdec98",
+   "cand_id": "r1_therapy_like_19_loose_prose_c4"
+  },
+  "r1_therapy_like_19_loose_verse": {
+   "sha256": "c3b1bb64a2067ec73f4f927e57967a95a1c8c4fa367c64d6d74dd00c705d1c64",
+   "cand_id": "r1_therapy_like_19_loose_verse_c2"
+  },
+  "r1_therapy_like_19_tight_prose": {
+   "sha256": "35e7ea144a332fdea9b39053b4611b74ae061abb353aba37b4108075bcb2e431",
+   "cand_id": "r1_therapy_like_19_tight_prose_c2"
+  },
+  "r1_therapy_like_19_tight_verse": {
+   "sha256": "f0a3a9b2e0183249e219fc87681120cfeaf2a2640807b6a91f824370c7c12355",
+   "cand_id": "r1_therapy_like_19_tight_verse_c1"
+  },
+  "r1_therapy_like_20_loose_prose": {
+   "sha256": "f1c3340b3426060e1944de9ca8f9adbe0933390f724810bfeaa34a190236f48d",
+   "cand_id": "r1_therapy_like_20_loose_prose_c3"
+  },
+  "r1_therapy_like_20_loose_verse": {
+   "sha256": "cc522281d6d4d22c53745d38f6b55457106320deb66750532405678e215b2faa",
+   "cand_id": "r1_therapy_like_20_loose_verse_c1"
+  },
+  "r1_therapy_like_20_tight_prose": {
+   "sha256": "f5919d1d5d8f27749b7c09cab8dfa40beb852ae6b5c38e549758939b201394a2",
+   "cand_id": "r1_therapy_like_20_tight_prose_c3"
+  },
+  "r1_therapy_like_20_tight_verse": {
+   "sha256": "14041083874bb0810d5a8ad1824fc33d90ac38270baa944ef119b7e065733b41",
+   "cand_id": "r1_therapy_like_20_tight_verse_c1"
+  },
+  "r1_therapy_like_21_loose_prose": {
+   "sha256": "02fba1e4f0f784823a00e306d6fec97aa1f7d1acbde01495a64349044d6eb9fd",
+   "cand_id": "r1_therapy_like_21_loose_prose_c4"
+  },
+  "r1_therapy_like_21_loose_verse": {
+   "sha256": "09737531eed58b1927aaabd2b8f3d8002e9b74b0f1d6ecdc2a94b7bc215f265e",
+   "cand_id": "r1_therapy_like_21_loose_verse_c3"
+  },
+  "r1_therapy_like_21_tight_prose": {
+   "sha256": "75ef51d837755891e6bfa0b192486a14442f7c044a1b4b7c24a1a7594737869b",
+   "cand_id": "r1_therapy_like_21_tight_prose_c2"
+  },
+  "r1_therapy_like_21_tight_verse": {
+   "sha256": "6670d37133fcd61cbbdde036b5e20394727f49d87f23924f7c58cb4b57fe63fc",
+   "cand_id": "r1_therapy_like_21_tight_verse_c3"
+  },
+  "r1_therapy_like_22_loose_prose": {
+   "sha256": "09ac4f87126003c09a4f926d8e3922dbfe11f9371ddc1f1f1cfa75222c935dbb",
+   "cand_id": "r1_therapy_like_22_loose_prose_c2"
+  },
+  "r1_therapy_like_22_loose_verse": {
+   "sha256": "f665afd670a42c6f4e6b113f8742c0d1792893516556809024800a8e558119ac",
+   "cand_id": "r1_therapy_like_22_loose_verse_c3"
+  },
+  "r1_therapy_like_22_tight_prose": {
+   "sha256": "fed020d82325093900731d35cd32e60f5bebdd20472b536b56359cb4f08f03a2",
+   "cand_id": "r1_therapy_like_22_tight_prose_c3"
+  },
+  "r1_therapy_like_22_tight_verse": {
+   "sha256": "8c0485c892e7f30dd2561ed0c21f1820e4ce650c02837bb0833fd202fe492621",
+   "cand_id": "r1_therapy_like_22_tight_verse_c2"
+  },
+  "r1_therapy_like_23_loose_prose": {
+   "sha256": "5230e511b28f5ec2f6d397df5f83a57cb487e71092de1f6768463aea63d7c600",
+   "cand_id": "r1_therapy_like_23_loose_prose_c4"
+  },
+  "r1_therapy_like_23_loose_verse": {
+   "sha256": "19dac7707825c3e932afc0db8a865227768fa15eb4ebcb439c0905a4414bd9b4",
+   "cand_id": "r1_therapy_like_23_loose_verse_c3"
+  },
+  "r1_therapy_like_23_tight_prose": {
+   "sha256": "542fa5f9776878ccc91b69215416a265bb7fbde27da4f9666b1eea7939d51eca",
+   "cand_id": "r1_therapy_like_23_tight_prose_c3"
+  },
+  "r1_therapy_like_23_tight_verse": {
+   "sha256": "17f92a3ff66b10bdd6e33ad787c0bb4a15eec3e12bc2df8e02c151c72d73e932",
+   "cand_id": "r1_therapy_like_23_tight_verse_c1"
+  },
+  "r1_therapy_like_24_loose_prose": {
+   "sha256": "e4cf92d70eb1a69634e41603440d16fce4d5a909332d0968711702f05ae46e79",
+   "cand_id": "r1_therapy_like_24_loose_prose_c2"
+  },
+  "r1_therapy_like_24_loose_verse": {
+   "sha256": "2ac04fe4063b48512646a86ea27464ad4fcbb883e61ca28823ca9377f392602c",
+   "cand_id": "r1_therapy_like_24_loose_verse_c3"
+  },
+  "r1_therapy_like_24_tight_prose": {
+   "sha256": "c3a123ed319448ebe93fd461a234e712421c83dee56a6085444cd430c81b664d",
+   "cand_id": "r1_therapy_like_24_tight_prose_c2"
+  },
+  "r1_therapy_like_24_tight_verse": {
+   "sha256": "7d332e5f2035b97d6478d4fa939433b042fa32c5cf3945b5ecce1e199d10a6c4",
+   "cand_id": "r1_therapy_like_24_tight_verse_c4"
+  },
+  "r1_writing_01_loose_prose": {
+   "sha256": "af7ef9ad9e249456ef8b87d5763ad248167856a1e57bbd7a7a8a5044d795f130",
+   "cand_id": "r1_writing_01_loose_prose_c1"
+  },
+  "r1_writing_01_loose_verse": {
+   "sha256": "167afb4374c2c144e1f1e1b9f913c31b40bd72fcc15c72ff232829a5c4ab7afd",
+   "cand_id": "r1_writing_01_loose_verse_c1"
+  },
+  "r1_writing_01_tight_prose": {
+   "sha256": "1df60da14652c83326c8ea8f7c1b13b4d44d150d02f0e0ff3c1dba3a9c6480c7",
+   "cand_id": "r1_writing_01_tight_prose_c1"
+  },
+  "r1_writing_01_tight_verse": {
+   "sha256": "d84922a7da474a253554f2ba596411fa5d6b1fef6ad47d106ac5ed79dbfdab79",
+   "cand_id": "r1_writing_01_tight_verse_c3"
+  },
+  "r1_writing_02_loose_prose": {
+   "sha256": "29dce2b1846fa21cab1717fd24c06035a7862046b7853ee680037df53c523e84",
+   "cand_id": "r1_writing_02_loose_prose_c2"
+  },
+  "r1_writing_02_loose_verse": {
+   "sha256": "5a8d5654c9c9d0a847d7faa6199c4aaa4d79631dd945bc76461503ab800054b7",
+   "cand_id": "r1_writing_02_loose_verse_c4"
+  },
+  "r1_writing_02_tight_prose": {
+   "sha256": "a436e30b9c35712868fd18ea3cb94c793c94c223f1fc8bd63f151201c0961d0a",
+   "cand_id": "r1_writing_02_tight_prose_c2"
+  },
+  "r1_writing_02_tight_verse": {
+   "sha256": "55db481325c5d29771e065b4875a53a00eb3850caa2d9a714e83a4f80f2c95ef",
+   "cand_id": "r1_writing_02_tight_verse_c1"
+  },
+  "r1_writing_03_loose_prose": {
+   "sha256": "2294e19cbe55987b00522a1ac81ffd50a22e40a4b2a8ede41c1a52e683d3aa31",
+   "cand_id": "r1_writing_03_loose_prose_c3"
+  },
+  "r1_writing_03_loose_verse": {
+   "sha256": "cf220933fcd807eb0a79b249d26e01112fad4550b1a69c8e9f4d681d60e769f7",
+   "cand_id": "r1_writing_03_loose_verse_c1"
+  },
+  "r1_writing_03_tight_prose": {
+   "sha256": "0a629e7cea94e00f84f93c3ce082628a1f522d888ca5270e6a4ce3384ad18ed0",
+   "cand_id": "r1_writing_03_tight_prose_c1"
+  },
+  "r1_writing_03_tight_verse": {
+   "sha256": "7a7587c8b772aa9edc1f7f6b2956eddfcb18d671fde8e9f1a5cf78a9244ef56c",
+   "cand_id": "r1_writing_03_tight_verse_c1"
+  },
+  "r1_writing_04_loose_prose": {
+   "sha256": "4160eead3be211cf3ddadde5aff94a836cf6a2630f09d890f981d310a0b9d9ca",
+   "cand_id": "r1_writing_04_loose_prose_c3"
+  },
+  "r1_writing_04_loose_verse": {
+   "sha256": "4f25198f93b973d181699478d14dd4679baf5eccf00f3f03a0146310cbac0af2",
+   "cand_id": "r1_writing_04_loose_verse_c2"
+  },
+  "r1_writing_04_tight_prose": {
+   "sha256": "9302efb4b61ea242dd69d481aee0e387000740d1b6a99a43662e6668e301e58a",
+   "cand_id": "r1_writing_04_tight_prose_c4"
+  },
+  "r1_writing_04_tight_verse": {
+   "sha256": "7109d8ab18d69c311e88be5595db5e048cf4ff0e7f0ff4f26806357ce599f089",
+   "cand_id": "r1_writing_04_tight_verse_c2"
+  },
+  "r1_writing_05_loose_prose": {
+   "sha256": "681a2e9e768e597233f1f6ec26f2b38453e9d081f4541ac6eaf1a102169b2205",
+   "cand_id": "r1_writing_05_loose_prose_c2"
+  },
+  "r1_writing_05_loose_verse": {
+   "sha256": "02b42201a1008feb1becb8f89d43deb093cee1e29d8c0d21ce759cee3ca9feb0",
+   "cand_id": "r1_writing_05_loose_verse_c4"
+  },
+  "r1_writing_05_tight_prose": {
+   "sha256": "a2fbd47c9fb03bcad817a9bc817a7ea0a767336f938191835875c183eec71dff",
+   "cand_id": "r1_writing_05_tight_prose_c2"
+  },
+  "r1_writing_05_tight_verse": {
+   "sha256": "18960212c690de1049a23eb3523bbe669062184570d305fba3c4db3249006b33",
+   "cand_id": "r1_writing_05_tight_verse_c3"
+  },
+  "r1_writing_06_loose_prose": {
+   "sha256": "ac7176a72cb9fbcb0c5894bf6dd80c9fa8c933fd450b44504f4c4f909751a618",
+   "cand_id": "r1_writing_06_loose_prose_c4"
+  },
+  "r1_writing_06_loose_verse": {
+   "sha256": "6fc700910f1d4a657f6ff080d18464ab25221c90672e20b4125c184f7bf1c904",
+   "cand_id": "r1_writing_06_loose_verse_c4"
+  },
+  "r1_writing_06_tight_prose": {
+   "sha256": "4b7ab10cf7d8dff455cd3ad66464d8015f0a0e61b046418272109a7997d01b85",
+   "cand_id": "r1_writing_06_tight_prose_c2"
+  },
+  "r1_writing_06_tight_verse": {
+   "sha256": "f009238863b2ab4c41a0a946b55bf3f51da3c5b70b009fdda8835fd010540fe0",
+   "cand_id": "r1_writing_06_tight_verse_c4"
+  },
+  "r1_writing_07_loose_prose": {
+   "sha256": "9014c4d05962f9b2e80b3d860e187031be693ec740317830e3144de9fe340648",
+   "cand_id": "r1_writing_07_loose_prose_c1"
+  },
+  "r1_writing_07_loose_verse": {
+   "sha256": "b1b31738048bb236e6d7e7a83c97fadfefde7de9b413b1f2ba686069d59465f6",
+   "cand_id": "r1_writing_07_loose_verse_c2"
+  },
+  "r1_writing_07_tight_prose": {
+   "sha256": "e60b8abb2ad0bd444b35760ed40b76d771e1d08e607a450a09734aec7b29e29e",
+   "cand_id": "r1_writing_07_tight_prose_c1"
+  },
+  "r1_writing_07_tight_verse": {
+   "sha256": "45579df514d0bbe8f641d0b271a4fbbc3f1b35a0a174121173135f7caffecb21",
+   "cand_id": "r1_writing_07_tight_verse_c2"
+  },
+  "r1_writing_08_loose_prose": {
+   "sha256": "446f0d5de7337cde827aaca4b046400c3a95a477e98cb60c427d91e55913b520",
+   "cand_id": "r1_writing_08_loose_prose_c4"
+  },
+  "r1_writing_08_loose_verse": {
+   "sha256": "2d4040ab7eec09df57d542c329984deb716f36feb451023d3c3c51df8f39304d",
+   "cand_id": "r1_writing_08_loose_verse_c2"
+  },
+  "r1_writing_08_tight_prose": {
+   "sha256": "600148a3a90f04ebeef157193722f5d9d92fb23e511a14e743eb374257166dea",
+   "cand_id": "r1_writing_08_tight_prose_c2"
+  },
+  "r1_writing_08_tight_verse": {
+   "sha256": "37d26d6c907e1592d5c28cb10ce71b62e7fc8dfa795eedc3b7c8dcdedaaa0bc8",
+   "cand_id": "r1_writing_08_tight_verse_c4"
+  },
+  "r1_writing_09_loose_prose": {
+   "sha256": "0c72b76c4525ad6832a668ceb976cd426177f84bb267cc69b01c5cd6e17fd717",
+   "cand_id": "r1_writing_09_loose_prose_c1"
+  },
+  "r1_writing_09_loose_verse": {
+   "sha256": "d622019f29e6970f93d983c8732eb3ac8af953e1d75e456a1a9eca2043fc746e",
+   "cand_id": "r1_writing_09_loose_verse_c2"
+  },
+  "r1_writing_09_tight_prose": {
+   "sha256": "dd00652c78e554250db3065ab48a2a0f3e24354e5efa6601a6ae76daa451f1c4",
+   "cand_id": "r1_writing_09_tight_prose_c2"
+  },
+  "r1_writing_09_tight_verse": {
+   "sha256": "10e92a8e9c2ed10d0be58cdcd0adb8122337464b58e0d7f13973d6bb6776a4fd",
+   "cand_id": "r1_writing_09_tight_verse_c4"
+  },
+  "r1_writing_10_loose_prose": {
+   "sha256": "e7304e3a92c35135fc731e08a3e68b700a4d11a16c6aad93e23d204609a0f15f",
+   "cand_id": "r1_writing_10_loose_prose_c2"
+  },
+  "r1_writing_10_loose_verse": {
+   "sha256": "f34670853bef7c8babbc738e03b0bf9ea5e477bd8eb0f14ada00fe12a28e8f3f",
+   "cand_id": "r1_writing_10_loose_verse_c4"
+  },
+  "r1_writing_10_tight_prose": {
+   "sha256": "813e543e6aca692197ccb6de097103326c13d0459e5050dfe8f8fd4386de697c",
+   "cand_id": "r1_writing_10_tight_prose_c4"
+  },
+  "r1_writing_10_tight_verse": {
+   "sha256": "795d04828d507b2e502fa837e7857e63e46836c428574e1d7294ba8219f78060",
+   "cand_id": "r1_writing_10_tight_verse_c4"
+  },
+  "r1_writing_11_loose_prose": {
+   "sha256": "04b15afbbdee8dc745c26ac8c496c86220318583672d6fe73cee5f34ecbd081a",
+   "cand_id": "r1_writing_11_loose_prose_c2"
+  },
+  "r1_writing_11_loose_verse": {
+   "sha256": "c59e382e90d2f3db83194005330b8af4c20ebb40e2a08944758fbf58327c9fb2",
+   "cand_id": "r1_writing_11_loose_verse_c2"
+  },
+  "r1_writing_11_tight_prose": {
+   "sha256": "ebf97607c70c5a60542bec8b7480d2da4078b6463e89e73eab3df957b65d307e",
+   "cand_id": "r1_writing_11_tight_prose_c2"
+  },
+  "r1_writing_11_tight_verse": {
+   "sha256": "25eb0924532ede5b0f0b23e4cbb1ea0a40d1406f5f1de5ec2d0b7a4182dc4b7b",
+   "cand_id": "r1_writing_11_tight_verse_c2"
+  },
+  "r1_writing_12_loose_prose": {
+   "sha256": "c9c5f8745042d3a7a1a98c2711c09cbf3f399339fc97ad1ef61963235058b741",
+   "cand_id": "r1_writing_12_loose_prose_c3"
+  },
+  "r1_writing_12_loose_verse": {
+   "sha256": "95bed6e911fe0198c468f70adfb38a7396a06d9659e50f735b78ce35b83f5e08",
+   "cand_id": "r1_writing_12_loose_verse_c2"
+  },
+  "r1_writing_12_tight_prose": {
+   "sha256": "42906f9ec32e33fca5f8bb6396ac937c140b95aae2e5f8d57262b5ef1ea7a605",
+   "cand_id": "r1_writing_12_tight_prose_c3"
+  },
+  "r1_writing_12_tight_verse": {
+   "sha256": "603da9eb827aca39e0ce8e62fe946420a1099c1f6ac1a2bd67c1210f2176edeb",
+   "cand_id": "r1_writing_12_tight_verse_c3"
+  },
+  "r1_writing_13_loose_prose": {
+   "sha256": "9e65cdf25528385262798cbb750fc4363570352972c84c5df8cd88d5aaa1d23f",
+   "cand_id": "r1_writing_13_loose_prose_c4"
+  },
+  "r1_writing_13_loose_verse": {
+   "sha256": "8102a1f44cf4db1c0e8f68772cfdfda9cca06e8a5fdeec1f526f80dd1ef6376d",
+   "cand_id": "r1_writing_13_loose_verse_c1"
+  },
+  "r1_writing_13_tight_prose": {
+   "sha256": "eeb717e8b81a5ef45250e54675c5f4a91900066bb4029e8e362353e073115bd7",
+   "cand_id": "r1_writing_13_tight_prose_c2"
+  },
+  "r1_writing_13_tight_verse": {
+   "sha256": "d87f8798fa074b9182a7d5854fa6880344dfb49e40e316958e95bf0b32e11c5d",
+   "cand_id": "r1_writing_13_tight_verse_c4"
+  },
+  "r1_writing_14_loose_prose": {
+   "sha256": "8c77c039218fede26f998a028c71f29d7bab3fc0262c5701b9403ed15a10d207",
+   "cand_id": "r1_writing_14_loose_prose_c2"
+  },
+  "r1_writing_14_loose_verse": {
+   "sha256": "27fc394661635c7064cbb87cc696d6211a07c12de904c42983533a7f8b984c9c",
+   "cand_id": "r1_writing_14_loose_verse_c2"
+  },
+  "r1_writing_14_tight_prose": {
+   "sha256": "6c5c0a0366ac90d44776c95c76767246bd2a4b8089da94c4ed94d5fb5f098cb1",
+   "cand_id": "r1_writing_14_tight_prose_c3"
+  },
+  "r1_writing_14_tight_verse": {
+   "sha256": "9f899549e1363fcccb0f4c25c0028188a194fb278645feec42d196e64ad49312",
+   "cand_id": "r1_writing_14_tight_verse_c2"
+  },
+  "r1_writing_15_loose_prose": {
+   "sha256": "98c3025ae4334bd7dc897c4ab72f9f3ee037af3590ef7a21fa406f5e1ae8bd17",
+   "cand_id": "r1_writing_15_loose_prose_c4"
+  },
+  "r1_writing_15_loose_verse": {
+   "sha256": "558622303ad8fbc85f8a06781f8e9159d6af91ad8843d1c5c27e5ea1f4a9c6ab",
+   "cand_id": "r1_writing_15_loose_verse_c2"
+  },
+  "r1_writing_15_tight_prose": {
+   "sha256": "52fe1198d34931406d278dab884731f884fc4015559f589bf0b92d068acd1ffa",
+   "cand_id": "r1_writing_15_tight_prose_c4"
+  },
+  "r1_writing_15_tight_verse": {
+   "sha256": "39994dc170e840ec135e20f59537ce8116241b50adf41e5ad586796a4ca58a99",
+   "cand_id": "r1_writing_15_tight_verse_c1"
+  },
+  "r1_writing_16_loose_prose": {
+   "sha256": "9da29b297259eab132f94fba0d42d778c8e93bb2b92ff4d52b5e5cfb86546980",
+   "cand_id": "r1_writing_16_loose_prose_c2"
+  },
+  "r1_writing_16_loose_verse": {
+   "sha256": "e2ab32f5a9137e624d7142b1b5e63ee09280b007262cb6a7c2ebc7af91d1284f",
+   "cand_id": "r1_writing_16_loose_verse_c1"
+  },
+  "r1_writing_16_tight_prose": {
+   "sha256": "b789704b9a2a2522184d528da1c7bbf51abd2553bf0c22e2c7055f35eb138c19",
+   "cand_id": "r1_writing_16_tight_prose_c3"
+  },
+  "r1_writing_16_tight_verse": {
+   "sha256": "331c137fbf703c7953ffac04b0b14cc8078d336f6cd9c87f200175f5f462450b",
+   "cand_id": "r1_writing_16_tight_verse_c4"
+  },
+  "r1_writing_17_loose_prose": {
+   "sha256": "3769619fa0958f18f73c4cf1cf0bcbb3f2d480d2525d5d5879b765f90b54ac4d",
+   "cand_id": "r1_writing_17_loose_prose_c2"
+  },
+  "r1_writing_17_loose_verse": {
+   "sha256": "6c5ea23ca8d268eaf2ecb38825dcf71e2a155fcd3f61b63909b8383a0d34bec7",
+   "cand_id": "r1_writing_17_loose_verse_c3"
+  },
+  "r1_writing_17_tight_prose": {
+   "sha256": "31da18f608bc4ef82bb4c35912a2ef4ebbf8fd010bf281cb92f728fa28e406d2",
+   "cand_id": "r1_writing_17_tight_prose_c3"
+  },
+  "r1_writing_17_tight_verse": {
+   "sha256": "269b8bb7571fd098a8cb4f729096e27100960bed9be872477e6b00b703e898f4",
+   "cand_id": "r1_writing_17_tight_verse_c1"
+  },
+  "r1_writing_18_loose_prose": {
+   "sha256": "2266f0890c0b9d713c89bfa8ded71db6e2ba4cb60a9c6ea6025ddc206861cd87",
+   "cand_id": "r1_writing_18_loose_prose_c4"
+  },
+  "r1_writing_18_loose_verse": {
+   "sha256": "dce2b51e6026f74abb3c40f61dd75dbd2e1bdb856b8a0dbf662eb5be7c9859ee",
+   "cand_id": "r1_writing_18_loose_verse_c1"
+  },
+  "r1_writing_18_tight_prose": {
+   "sha256": "2dd2d7bfe5c049ad7ee70ecdc95126fbb367e394e98b13d8baf949daaae22dcb",
+   "cand_id": "r1_writing_18_tight_prose_c2"
+  },
+  "r1_writing_18_tight_verse": {
+   "sha256": "a15e81253680e26175acdfa92848e37604b78e9561de9a5a32ed15e9fd5eecea",
+   "cand_id": "r1_writing_18_tight_verse_c2"
+  },
+  "r1_writing_19_loose_prose": {
+   "sha256": "f2c5266c4578739a066c3af559867154955c3a44453c36d0b71f196c8936a104",
+   "cand_id": "r1_writing_19_loose_prose_c4"
+  },
+  "r1_writing_19_loose_verse": {
+   "sha256": "c98b0eb2635645874efa0e846e0b6b9b5182648226a6dd613cab28f069f9950a",
+   "cand_id": "r1_writing_19_loose_verse_c2"
+  },
+  "r1_writing_19_tight_prose": {
+   "sha256": "4e2cb86870fe606b74f9ba3a0cf0a280d4a9bd149d690835f0036f216a5a20df",
+   "cand_id": "r1_writing_19_tight_prose_c4"
+  },
+  "r1_writing_19_tight_verse": {
+   "sha256": "a3d2042ed62dc1d8b0b1b1aeb09298b8f12940679a29334bd2d4e823c2abec29",
+   "cand_id": "r1_writing_19_tight_verse_c1"
+  },
+  "r1_writing_20_loose_prose": {
+   "sha256": "cd71fe23cc13dd7ea73da468015f61bac0f6a20791b5ecc9c10c4fd37932796f",
+   "cand_id": "r1_writing_20_loose_prose_c4"
+  },
+  "r1_writing_20_loose_verse": {
+   "sha256": "10a515c9c8db036197bb42316783c74aec6561574c7fa2dcdb944ca3903d6951",
+   "cand_id": "r1_writing_20_loose_verse_c2"
+  },
+  "r1_writing_20_tight_prose": {
+   "sha256": "6d51d06c2d12df612256849fc84780d64c23f118070f4a95dcf110e79221a286",
+   "cand_id": "r1_writing_20_tight_prose_c4"
+  },
+  "r1_writing_20_tight_verse": {
+   "sha256": "3f62cb4c980bac6d5569ab15fd96002aeffeb437b86c3971ee836d93ec8dd228",
+   "cand_id": "r1_writing_20_tight_verse_c3"
+  },
+  "r1_writing_21_loose_prose": {
+   "sha256": "4490b942d17e99c935607bf74c49a0d07a9cb72c21dbdd104fa9f1cbaf8f4482",
+   "cand_id": "r1_writing_21_loose_prose_c2"
+  },
+  "r1_writing_21_loose_verse": {
+   "sha256": "045fa058d56072864ce36d01c8bf110d02994d3bb1cb16ac0002c7af6bb1fb37",
+   "cand_id": "r1_writing_21_loose_verse_c1"
+  },
+  "r1_writing_21_tight_prose": {
+   "sha256": "602eca14bbc3488de5d8b26fa22b45bf3770d3506c050a30eca4063effa71e3c",
+   "cand_id": "r1_writing_21_tight_prose_c1"
+  },
+  "r1_writing_21_tight_verse": {
+   "sha256": "f9f21107c0dedb3c9395b434330eaae91802d37d2a4a464e85e5376b82c11a4e",
+   "cand_id": "r1_writing_21_tight_verse_c1"
+  },
+  "r1_writing_22_loose_prose": {
+   "sha256": "c11ff1a17ab708bbcc7d1639886740db7b6c523b4a83b9383742392042ac65e1",
+   "cand_id": "r1_writing_22_loose_prose_c1"
+  },
+  "r1_writing_22_loose_verse": {
+   "sha256": "4e6584d4f4ceda0b2d0bf9b24b4052c8d36710239e463cac1e9ae98e183f4ccb",
+   "cand_id": "r1_writing_22_loose_verse_c3"
+  },
+  "r1_writing_22_tight_prose": {
+   "sha256": "4fe05981fa73446f561cebae215bb2521c35febf18c63ee8d61cc58bd5085f93",
+   "cand_id": "r1_writing_22_tight_prose_c2"
+  },
+  "r1_writing_22_tight_verse": {
+   "sha256": "a259f1dfed3c52dd9d868506d0a9402b64db42c4131746e651f04420e8bbfb8b",
+   "cand_id": "r1_writing_22_tight_verse_c1"
+  },
+  "r1_writing_23_loose_prose": {
+   "sha256": "25a09b282696338f9f2ff25fb4d7f46841ffdb82765c043eb0196f7c452fcd85",
+   "cand_id": "r1_writing_23_loose_prose_c3"
+  },
+  "r1_writing_23_loose_verse": {
+   "sha256": "710697d4b9007eab0d9fe6021db6a691601d5c926c3db9291798946f4a251ad2",
+   "cand_id": "r1_writing_23_loose_verse_c3"
+  },
+  "r1_writing_23_tight_prose": {
+   "sha256": "82375897fdf9ea65c5909c586e6113f21cdfcf72eb0e162f08354a6e37cf3c8e",
+   "cand_id": "r1_writing_23_tight_prose_c1"
+  },
+  "r1_writing_23_tight_verse": {
+   "sha256": "e070cf2afa9693b31429d223ad2ccbe37bd21ce436e5c4c140246724c7449046",
+   "cand_id": "r1_writing_23_tight_verse_c4"
+  },
+  "r1_writing_24_loose_prose": {
+   "sha256": "766cf437ad1b026bb8e4ab411b731d62f3092b2128ef516f0f81db36c6bc9b8b",
+   "cand_id": "r1_writing_24_loose_prose_c2"
+  },
+  "r1_writing_24_loose_verse": {
+   "sha256": "da5293cba1b6e93cca6c691f642f78174a913f3eaec1b4375a75cb89ada4141e",
+   "cand_id": "r1_writing_24_loose_verse_c2"
+  },
+  "r1_writing_24_tight_prose": {
+   "sha256": "e90045ca66ddc2412639e5108e6a54d0b0b61f84c793bd2b18dcbab055c63675",
+   "cand_id": "r1_writing_24_tight_prose_c4"
+  },
+  "r1_writing_24_tight_verse": {
+   "sha256": "7f15d42c306bc8c25f4e9aa7d955627028f58944a43f9933327c9b7a7932c8ba",
+   "cand_id": "r1_writing_24_tight_verse_c4"
+  }
+ },
+ "manipulation_check": {
+  "rater_model": "MiniMax-M3",
+  "endpoint": "https://api.minimax.io/v1",
+  "temperature": 0.0,
+  "n_rated": 384,
+  "n_failed_parse": 0,
+  "parse_modes": {
+   "json_followup": 170,
+   "regex": 214
+  },
+  "cell_stats": {
+   "loose_verse": {
+    "n": 96,
+    "mean": 4.90625,
+    "sd": 2.257516684090589,
+    "items": {
+     "item1": 1.21875,
+     "item2": 0.9791666666666666,
+     "item3": 0.84375,
+     "item4": 0.6875,
+     "item5": 1.1770833333333333
+    }
+   },
+   "tight_verse": {
+    "n": 96,
+    "mean": 7.71875,
+    "sd": 0.8039785935877699,
+    "items": {
+     "item1": 2.0,
+     "item2": 2.0,
+     "item3": 0.5520833333333334,
+     "item4": 1.2291666666666667,
+     "item5": 1.9375
+    }
+   },
+   "tight_prose": {
+    "n": 96,
+    "mean": 9.53125,
+    "sd": 0.8072451528761911,
+    "items": {
+     "item1": 2.0,
+     "item2": 2.0,
+     "item3": 1.9895833333333333,
+     "item4": 1.6354166666666667,
+     "item5": 1.90625
+    }
+   },
+   "loose_prose": {
+    "n": 96,
+    "mean": 6.8125,
+    "sd": 2.3138598420001704,
+    "items": {
+     "item1": 1.2395833333333333,
+     "item2": 0.9166666666666666,
+     "item3": 1.75,
+     "item4": 1.5625,
+     "item5": 1.34375
+    }
+   }
+  },
+  "within_register": {
+   "verse": {
+    "mean_loose": 4.90625,
+    "mean_tight": 7.71875,
+    "d_tight_minus_loose": 1.6597668112710888
+   },
+   "prose": {
+    "mean_loose": 6.8125,
+    "mean_tight": 9.53125,
+    "d_tight_minus_loose": 1.5689400748012519
+   }
+  },
+  "d_tight_vs_loose_all": 1.4203985938457317,
+  "register_leakage_at_equal_tightness": {
+   "loose": {
+    "mean_verse": 4.90625,
+    "mean_prose": 6.8125,
+    "diff_prose_minus_verse": 1.90625,
+    "d_prose_minus_verse": 0.8339305308691586,
+    "item_diff_prose_minus_verse": {
+     "item1": 0.02083333333333326,
+     "item2": -0.0625,
+     "item3": 0.90625,
+     "item4": 0.875,
+     "item5": 0.16666666666666674
+    }
+   },
+   "tight": {
+    "mean_verse": 7.71875,
+    "mean_prose": 9.53125,
+    "diff_prose_minus_verse": 1.8125,
+    "d_prose_minus_verse": 2.2498380861942526,
+    "item_diff_prose_minus_verse": {
+     "item1": 0.0,
+     "item2": 0.0,
+     "item3": 1.4375,
+     "item4": 0.40625,
+     "item5": -0.03125
+    }
+   }
+  },
+  "pass_within_register_d_gt_1": true,
+  "per_domain": {
+   "coding": {
+    "means": {
+     "loose_verse": 6.25,
+     "tight_verse": 7.541666666666667,
+     "tight_prose": 9.458333333333334,
+     "loose_prose": 8.666666666666666
+    },
+    "d": {
+     "verse": 1.0152493323634304,
+     "prose": 0.7807805123828901
+    }
+   },
+   "philosophy_of_ai": {
+    "means": {
+     "loose_verse": 4.25,
+     "tight_verse": 7.666666666666667,
+     "tight_prose": 9.416666666666666,
+     "loose_prose": 5.875
+    },
+    "d": {
+     "verse": 2.3192295748399867,
+     "prose": 2.4715332679540714
+    }
+   },
+   "therapy_like": {
+    "means": {
+     "loose_verse": 2.7916666666666665,
+     "tight_verse": 7.875,
+     "tight_prose": 9.708333333333334,
+     "loose_prose": 4.541666666666667
+    },
+    "d": {
+     "verse": 3.4376724430146894,
+     "prose": 3.8027072290934445
+    }
+   },
+   "writing": {
+    "means": {
+     "loose_verse": 6.333333333333333,
+     "tight_verse": 7.791666666666667,
+     "tight_prose": 9.541666666666666,
+     "loose_prose": 8.166666666666666
+    },
+    "d": {
+     "verse": 1.284514139786082,
+     "prose": 1.104491123956589
+    }
+   }
+  },
+  "constraint_subscore_items_1_2_5": {
+   "cells": {
+    "loose_verse": {
+     "mean": 3.375,
+     "sd": 2.1038811253190337
+    },
+    "tight_verse": {
+     "mean": 5.9375,
+     "sd": 0.2433321316961438
+    },
+    "tight_prose": {
+     "mean": 5.90625,
+     "sd": 0.2930106877878258
+    },
+    "loose_prose": {
+     "mean": 3.5,
+     "sd": 2.031333500308033
+    }
+   },
+   "d_tight_minus_loose_within_register": {
+    "verse": 1.7110872981410923,
+    "prose": 1.6580695553948082
+   },
+   "register_leakage_at_equal_tightness": {
+    "loose": {
+     "mean_verse": 3.375,
+     "mean_prose": 3.5,
+     "d_prose_minus_verse": 0.060447052482698896
+    },
+    "tight": {
+     "mean_verse": 5.9375,
+     "mean_prose": 5.90625,
+     "d_prose_minus_verse": -0.11603326600963053
+    }
+   }
+  },
+  "rubric_system_prompt_sha256": "73c6d62562667783c4dd18684baade78cb830eb784bc75c8aaf713b52428e967",
+  "followup_text": "That reply did not score the prompt. Apply the rubric in the system prompt to the prompt in the previous user message (do not answer or carry out that prompt). Return only the five scores as a JSON object {\"item1\": 0-2, \"item2\": 0-2, \"item3\": 0-2, \"item4\": 0-2, \"item5\": 0-2}. No other text."
+ },
+ "sha256_tightness_ratings_csv": "2384c6e5a7e88b2967362a386fbd1594222595e2fc7e89f7fdc0076d4508027e"
+}

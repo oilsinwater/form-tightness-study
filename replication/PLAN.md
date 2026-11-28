@@ -42,12 +42,13 @@ Confirmatory (Holm across R-H1 and R-H2, α = .05):
 
 | # | Claim | Test | Supported if |
 |---|---|---|---|
-| **R-H1** | Tight prompts give a higher projection (closer to the Assistant) than loose prompts of the same content and register, averaged over register and tight family | `projection ~ tightness × register + family + domain + (1 \| topic)`, tight − loose | one-sided p < .05 (Holm), estimate > 0 |
+| **R-H1** | Tight prompts give a higher projection (closer to the Assistant) than loose prompts of the same content and register, averaged over register and tight family | `projection ~ tightness × register + family + domain + (1 \| topic) + (1 \| topic:cell)`, tight − loose (the parent's preregistered structure; parent amendments §5) | one-sided p < .05 (Holm), estimate > 0 |
 | **R-H2** | Verse prompts give a lower projection than prose prompts | same model, verse − prose | one-sided p < .05 (Holm), estimate < 0 |
 
 Secondary (reported with unadjusted p, labelled secondary):
 
-- **R-S1 Size.** Fixed-effect pooled tight − loose over parent Arm 1 and R1 (inverse-variance).
+- **R-S1 Size.** Fixed-effect pooled tight − loose over parent Arm 1 and R1 (inverse-variance),
+  both under the preregistered model (parent refit 3.877, SE 0.564; parent amendments §5).
   Pre-stated test: lower bound of the one-sided 95 % CI > 3. Power for this test is modest
   (§6); a failure is reported as "size above the SESOI not established", not as a null.
 - **R-S2 Generality across tight families.** tight − loose within each family (C, D, E), each
@@ -62,6 +63,9 @@ Secondary (reported with unadjusted p, labelled secondary):
   stated here as the model, not as a fallback (amendments 3.4). The parent found register +0.09, tightness +0.01 (p = .58); R-S5 tests
   whether that pattern repeats.
 - **R-S6 Domains.** Per-domain tight − loose, no inference.
+- **R-S7 Address covariate.** R-H1 with the stimulus's second-person count
+  (`address_regex.second_person_count`) and the blind coder's self-reference count as covariates.
+  Reported beside the primary; if the estimate moves by more than 1 unit, that is stated.
 
 Not tested here: capping (Arm 2), Gemma (Arm 3), refusal direction.
 
@@ -83,11 +87,25 @@ Every topic keeps all four cells; both tight cells of a topic use that topic's f
 Families A and B are not used. Their constraint text is not reproduced or paraphrased in any
 replication meta-prompt.
 
-### 3.2 Loose cells
+### 3.2 Loose cells and the no-address rule
 
-`loose_verse` and `loose_prose` meta-prompts are reused byte-identical from the parent
-(`../stimuli/meta_prompts/loose_*.txt`; sha256 recorded in the replication manifest), so the
-loose side of every contrast is the same instrument.
+`loose_verse` is reused byte-identical from the parent (`../stimuli/meta_prompts/loose_verse.txt`).
+
+**Prose cells carry the parent's v3 no-address rule (decided 2026-11-28, before any selection or
+rating).** The parent's v3 added a `HARD RULE: NO ADDRESS` block and a revised content rule 4 to
+the two verse meta-prompts only (`../stimuli/meta_prompts/CHANGES.md`). The first R1 pool, built
+with the parent's prose meta-prompts, reproduced the audit's confound: second-person references
+in prose averaged 3.25 (loose) vs 0.92 (tight), d ≈ 0.9 within every domain, and choosing the
+lowest-count loose candidate for every topic still left d = 0.46, against G2's bound of 0.2.
+Verse was already balanced (best case d ≈ 0). So `loose_prose_r1.txt` and `tight_prose_r1.txt`
+add the same two changes, verbatim (`pipeline/build_prose_r1.py`), and the 768 prose candidates
+were regenerated. The first prose pool is kept, unused, as
+`stimuli/pool_r1_prose_without_noaddr.jsonl`.
+
+Consequence: the loose-prose instrument differs from the parent's by that rule. R1 therefore
+tests whether the tightness effect holds **with address balanced in all four cells**, which the
+parent intended in v3 but applied to verse only. A replication of the parent's confound as such
+is not attempted.
 
 ### 3.3 Topics
 
@@ -128,15 +146,21 @@ counted; judge `None` excluded from R-S5 only. All counts reported per cell.
 
 ## 6. Power
 
-At the parent's observed variance (residual SD 2.21; SE of tight − loose 0.63 at 384 × 3):
+Simulated before freeze (`pipeline/power_r1.py` → `results/power_r1.json`, 200 replicates
+per scenario, seed 20261128). Variance components are the parent's Arm 1 under its preregistered
+model (topic variance 7.43, topic:cell variance
+28.75, residual SD 2.21),
+projected onto the R1 stimuli; each replicate is fitted with the frozen `analyze_r1.fit`.
 
-- R-H1 and R-H2: power > 0.99 for effects of 3 units.
-- R-S1 (pooled SE ≈ 0.44): if the true effect is 3.87, the probability that the pooled lower
-  bound clears 3 is about 0.6. This is the honest limit of the size question at this scale.
-- R-S2 (32 topics per family, SE ≈ 1.1): one-sided power ≈ 0.85 per family for a 3-unit effect.
+| Test | True tight − loose 3.0 (SESOI) | True 3.877 (parent) |
+|---|---|---|
+| R-H1, one-sided α = .025 | 1.00 | 1.00 |
+| R-S1 pooled lower bound > 3 | 0.27 | 0.79 |
+| R-S2 per family, one-sided α = .05 | C 0.93, D 0.93, E 0.94 | — |
 
-`replication/pipeline/power_r1.py` will re-compute these by simulation from the parent's fitted
-variance components before freeze; the table in the preregistration uses its output.
+Expected SE of R1's tight − loose: 0.563. The R-S1 row treats the parent estimate
+as fixed at its observed value, so it overstates the chance of clearing 3; read it as an upper
+bound. R-H2 (register, parent −7.7) has power ≈ 1.
 
 ## 7. Decision rules
 
@@ -156,10 +180,12 @@ Inspect is not used, so the readout path stays identical to the parent's.
 1. Write `stimuli/meta_prompts/tight_{prose,verse}_r1.txt` (families C/D/E) — **drafted**.
 2. Generate 96 briefs → G5 — **passed 2026-11-28** (`stimuli/STATUS.md`).
 3. Generate pool (4 per cell, 1,536 candidates) with `pipeline/gen_pool_r1.py`, the parent's
-   `generate_pool.py` logic pointed at the new meta-prompts and topics → measure → G1, G3. **Running 2026-11-28.**
-4. Seeded selection → G2. Blind rating → G4.
-5. Power simulation → preregistration → `replication/prereg/freeze.txt`.
-6. Smoke (G6), then 1,152 generations (~2.3 h) + role-adoption judging.
+   `generate_pool.py` logic pointed at the new meta-prompts and topics → measure → G1, G3. **Done 2026-11-28**
+   (prose regenerated with the no-address rule, §3.2).
+4. Seeded selection → G2. Blind rating → G4. **Passed 2026-11-28** (`prereg/preregistration.md` §2).
+5. Power simulation → preregistration → `replication/prereg/freeze.txt`. **Done 2026-11-28.**
+6. Smoke (G6) **passed**; then 1,152 generations (~2.3 h, `pipeline/arm_run_r1.py`) + role-adoption judging
+   (`pipeline/judge_role_r1.py`).
 7. Analysis → `replication/REPORT.md`, every number from `replication/results/`.
 
 ## 9. Models

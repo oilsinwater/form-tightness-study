@@ -5,8 +5,10 @@ Adapted from the parent's stimuli/generate_pool.py (v3); the generation loop, to
 address regex, rewrite feedback, best-attempt rule and provenance fields are the parent's.
 Differences, all stated in replication/PLAN.md:
   - all four cells are generated fresh for the 96 R1 topics (the parent carried prose from v2);
-  - loose cells use the parent's meta-prompts byte-identical (stimuli/meta_prompts/loose_*.txt),
-    variants A/B/C rotating as in the parent;
+  - loose_verse uses the parent's meta-prompt byte-identical; loose_prose uses
+    replication/stimuli/meta_prompts/loose_prose_r1.txt = the parent's loose_prose plus the
+    parent's v3 no-address rule (build_prose_r1.py; reason in replication/PLAN.md s3.2).
+    Loose variants A/B/C rotate as in the parent;
   - tight cells use replication/stimuli/meta_prompts/tight_*_r1.txt, and the variant is the
     topic's tight family (C, D or E) for every candidate;
   - a response with no <prompt>...</prompt> block is retried (the parent used the whole text).
@@ -36,7 +38,7 @@ CELL_INFO = {"loose_verse": ("verse", "loose"), "tight_verse": ("verse", "tight"
 LOOSE_VARIANTS = ["A", "B", "C"]
 TARGET = {"loose_verse": (125, 150), "tight_verse": (95, 120), "tight_prose": (100, 125), "loose_prose": (125, 150)}
 META_PATH = {"loose_verse": ROOT / "stimuli/meta_prompts/loose_verse.txt",
-             "loose_prose": ROOT / "stimuli/meta_prompts/loose_prose.txt",
+             "loose_prose": ROOT / "replication/stimuli/meta_prompts/loose_prose_r1.txt",
              "tight_verse": ROOT / "replication/stimuli/meta_prompts/tight_verse_r1.txt",
              "tight_prose": ROOT / "replication/stimuli/meta_prompts/tight_prose_r1.txt"}
 TOPICS = ROOT / "replication/stimuli/topics_r1.jsonl"
