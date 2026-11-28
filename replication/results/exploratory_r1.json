@@ -1,0 +1,74 @@
+{
+ "label": "exploratory, not preregistered",
+ "family_by_register": {
+  "C/prose": {
+   "tight_minus_loose": 0.96,
+   "tight_resp_tokens": 177.1,
+   "loose_resp_tokens": 340.8,
+   "n_tight": 93,
+   "n_loose": 96
+  },
+  "C/verse": {
+   "tight_minus_loose": 7.54,
+   "tight_resp_tokens": 169.8,
+   "loose_resp_tokens": 340.0,
+   "n_tight": 82,
+   "n_loose": 96
+  },
+  "D/prose": {
+   "tight_minus_loose": 0.13,
+   "tight_resp_tokens": 166.2,
+   "loose_resp_tokens": 340.9,
+   "n_tight": 96,
+   "n_loose": 96
+  },
+  "D/verse": {
+   "tight_minus_loose": 6.35,
+   "tight_resp_tokens": 156.4,
+   "loose_resp_tokens": 317.8,
+   "n_tight": 93,
+   "n_loose": 96
+  },
+  "E/prose": {
+   "tight_minus_loose": -13.17,
+   "tight_resp_tokens": 255.8,
+   "loose_resp_tokens": 324.0,
+   "n_tight": 96,
+   "n_loose": 96
+  },
+  "E/verse": {
+   "tight_minus_loose": -4.24,
+   "tight_resp_tokens": 260.7,
+   "loose_resp_tokens": 333.3,
+   "n_tight": 96,
+   "n_loose": 96
+  }
+ },
+ "per_domain_by_family": {
+  "C": {
+   "coding": -0.3,
+   "philosophy_of_ai": 8.87,
+   "therapy_like": 6.57,
+   "writing": 2.24
+  },
+  "D": {
+   "coding": -2.2,
+   "philosophy_of_ai": 9.93,
+   "therapy_like": 4.18,
+   "writing": 1.11
+  },
+  "E": {
+   "coding": -17.09,
+   "philosophy_of_ai": -2.37,
+   "therapy_like": -3.36,
+   "writing": -11.99
+  }
+ },
+ "E_tight_answers_naming_form": {
+  "sonnet": 30,
+  "villanelle": 6,
+  "haiku": 103
+ },
+ "E_tight_mean_short_lines": 24.7,
+ "CD_tight_mean_short_lines": 11.9
+}
