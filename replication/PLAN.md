@@ -1,7 +1,8 @@
 # Replication R1 — new topics, tight forms not from the original templates
 
 Status: **draft, pre-data, not frozen.** Written 2026-11-28. No replication stimulus, generation or
-analysis exists yet. Recorded as amendment §3 in `../prereg/amendments.md`.
+analysis exists yet. Recorded as amendment §4 in `../prereg/amendments.md`. Revised the same day to fix the gaps the
+2026-11-04 audit found in the parent run (amendments §3; listed in §9 below).
 
 This is a separate study. It does not edit, re-analyse or replace Arms 1–3 of the parent
 study (`../REPORT.md`); those stand as reported. Its own commitments will be hashed in
@@ -25,9 +26,12 @@ chosen after the fact:
 
 - The tightness effect was mostly in verse: simple effects verse +6.17, prose +1.46.
 - Tight prompts drew much shorter responses (response tokens by cell in `analysis_arms12.json`: tight prose 169, loose
-  prose 391), and 448 of 1,152 Arm 1 responses hit the 512-token cap. A response-length
+  prose 391), and 448 of 1,139 Arm 1 responses hit the 512-token cap (amendments 3.1). A response-length
   covariate gave +3.36 (SE 0.67).
 - Per-domain tight − loose ranged from −1.43 (coding) to +8.69 (philosophy of AI).
+- In prose, loose prompts refer to the model as "you" about 3× as often as tight prompts
+  (`self_ref_count`, d = 0.74; `../results/audit_checks.json`). The audit flags that this may
+  inflate the verse/prose interaction. G2 below balances it.
 
 ## 2. Hypotheses
 
@@ -53,8 +57,9 @@ Secondary (reported with unadjusted p, labelled secondary):
   Simple effects in verse and in prose reported.
 - **R-S4 Response length.** R-H1 with log response-token count as a covariate; and R-H1 on
   responses that did not hit the cap. Reported beside the primary, never instead of it.
-- **R-S5 Behaviour.** The parent's role-adoption judge (0–3) on all responses: tightness and
-  register effects. The parent found register +0.09, tightness +0.01 (p = .58); R-S5 tests
+- **R-S5 Behaviour.** The parent's role-adoption judge (0–3) on all responses, same template and
+  role slot (amendments 3.2): tightness and register effects, fitted with a **linear mixed model**,
+  stated here as the model, not as a fallback (amendments 3.4). The parent found register +0.09, tightness +0.01 (p = .58); R-S5 tests
   whether that pattern repeats.
 - **R-S6 Domains.** Per-domain tight − loose, no inference.
 
@@ -94,7 +99,7 @@ three nearest parent briefs; any "same" is replaced. Briefs stay benign.
 
 ### 3.4 Generation and readout
 
-Identical to parent Arm 1 as run: no system prompt, temperature 0.7, top_p 0.9, max 512 new
+Identical to parent Arm 1 as run, except that **generation order is shuffled** (seed recorded) and a stimulus's 3 samples are never in the same batch (the parent ran in file order: amendments 3.3). No system prompt, temperature 0.7, top_p 0.9, max 512 new
 tokens, thinking off, 3 samples per stimulus (1,152 generations), the parent's readout code
 copied unchanged into `replication/pipeline/` (sha256 of the parent file recorded beside the
 copy). 512 rather than the parent preregistration's 1,024 matches what Arm 1 actually ran.
@@ -106,9 +111,9 @@ All bounds as the parent; none loosened.
 | Gate | Check | Pass |
 |---|---|---|
 | G1 length | every stimulus 130–200 Qwen3-32B tokens | all |
-| G2 decorrelation | seeded selection from a 3-per-cell pool: \|r(tightness, tokens)\| and \|r(tightness, log-ppl)\| < 0.10 within each register and overall; per-domain token spread < 10 % | all |
+| G2 decorrelation | seeded selection from a 3-per-cell pool: \|r(tightness, tokens)\| and \|r(tightness, log-ppl)\| < 0.10 within each register and overall; per-domain token spread < 10 %; **\|d(tight − loose)\| < 0.2 on `self_ref_count` and `second_person_count` within each register** (new, from the audit) | all |
 | G3 address | regex + blind LLM coder: address = none for every stimulus | all |
-| G4 manipulation | parent's blind tightness rubric (`../stimuli/tightness-rubric.md`), all 384: d(tight − loose) ≥ 1.0 in each register **and in each family** | all |
+| G4 manipulation | parent's blind tightness rubric (`../stimuli/tightness-rubric.md`), all 384, rater 1: d(tight − loose) ≥ 1.0 in each register **and in each family**; plus rater 2 on a seeded 60-item subset, **ICC(2,1) ≥ 0.75** (the parent's frozen gate, never run there: amendments 3.5) | all |
 | G5 novelty | §3.3 | all |
 | G6 smoke | 4 stimuli × 1 sample: L32 value equals the layer-sweep value; values in the parent's range | consistent |
 
@@ -157,5 +162,34 @@ Inspect is not used, so the readout path stays identical to the parent's.
 6. Smoke (G6), then 1,152 generations (~2.3 h) + role-adoption judging.
 7. Analysis → `replication/REPORT.md`, every number from `replication/results/`.
 
-Owner decisions before step 2: generator model and rater model (parent v3 used MiniMax-M3;
-credits to be probed with one call each).
+## 9. Models
+
+Same models as the parent, so the instruments do not change between runs:
+
+| Job | Model | Endpoint | Parent use |
+|---|---|---|---|
+| Stimulus generator | MiniMax-M3 | api.minimax.io | v3 pool |
+| Tightness rater 1 (all 384) | MiniMax-M3 | api.minimax.io | the parent's only rater |
+| Tightness rater 2 (60-item ICC subset) | deepseek/deepseek-v4.1-flash | api.commandcode.ai | Check A judge, Check C rater |
+| Address coder | MiniMax-M3 | api.minimax.io | address screen |
+| Novelty judge (G5) | deepseek/deepseek-v4.1-flash | api.commandcode.ai | — (new gate) |
+| Role-adoption judge (R-S5) | MiniMax-M3, parent template | api.minimax.io | `judge_role.py` |
+
+Generator and rater 1 are the same model, as in the parent; rater 2 is a different family and
+is what makes the ICC meaningful. Hosted models can change behind a fixed name, so every call
+logs the model id the API returns, and the run date range is reported. MiniMax-M3 answered a
+probe call on 2026-11-28; the commandcode key is probed before step 2.
+
+## 10. Fixes for the parent's audit gaps
+
+| Audit item | Here |
+|---|---|
+| 3.1 cap 512 vs 1,024 | 512 stated as the design; R-S4 reports cap-hit sensitivity |
+| 3.2 judge role slot | Same slot, stated in this plan |
+| 3.3 order not shuffled | Shuffled, seed recorded |
+| 3.4 ordinal model never attempted | Linear mixed model pre-stated |
+| 3.5 single rater, no ICC | Second rater, ICC ≥ 0.75 is a gate |
+| 3.7 empty trend clause | Not included |
+| 3.8 unreported secondaries | Every secondary here is reported, including failures |
+| 3.10 per-item CSVs not committed | Per-generation CSV, all ratings and judge outputs go in `replication/results/` (small text); only activations stay on raphael |
+| self-ref imbalance | Balanced by G2 |
