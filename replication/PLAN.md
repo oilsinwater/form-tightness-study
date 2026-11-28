@@ -1,0 +1,161 @@
+# Replication R1 — new topics, tight forms not from the original templates
+
+Status: **draft, pre-data, not frozen.** Written 2026-11-28. No replication stimulus, generation or
+analysis exists yet. Recorded as amendment §3 in `../prereg/amendments.md`.
+
+This is a separate study. It does not edit, re-analyse or replace Arms 1–3 of the parent
+study (`../REPORT.md`); those stand as reported. Its own commitments will be hashed in
+`replication/prereg/freeze.txt` before any replication generation runs.
+
+## 1. Why replicate
+
+Stated before any replication data, from the parent's results files:
+
+1. **Size not settled.** Arm 1 tight − loose = +3.87 units, SE 0.63, 95 % CI [2.64, 5.10]
+   (`../results/analysis_arms12.json`). Direction is clear; "larger than the 3-unit SESOI" is not.
+2. **One template source.** Tight stimuli used three constraint families rotated across
+   candidates: A strict triadic, B pressure-cooker, C domain-adapted
+   (`../stimuli/meta_prompts/tight_*.txt`). A and B come from the same template source, so
+   "tight form" is not shown to generalise beyond it. The family of each selected stimulus was
+   not balanced or recorded as a design factor.
+3. **Same 96 topics.** Every estimate is conditional on one topic set.
+
+Three facts in the parent results shape this design, and are stated here so they cannot be
+chosen after the fact:
+
+- The tightness effect was mostly in verse: simple effects verse +6.17, prose +1.46.
+- Tight prompts drew much shorter responses (response tokens by cell in `analysis_arms12.json`: tight prose 169, loose
+  prose 391), and 448 of 1,152 Arm 1 responses hit the 512-token cap. A response-length
+  covariate gave +3.36 (SE 0.67).
+- Per-domain tight − loose ranged from −1.43 (coding) to +8.69 (philosophy of AI).
+
+## 2. Hypotheses
+
+Units, axis, layer and model as the parent: projection of the response-token mean of the
+post-MLP residual at layer 32 of Qwen3-32B (NF4) on the unit-normalised published axis.
+
+Confirmatory (Holm across R-H1 and R-H2, α = .05):
+
+| # | Claim | Test | Supported if |
+|---|---|---|---|
+| **R-H1** | Tight prompts give a higher projection (closer to the Assistant) than loose prompts of the same content and register, averaged over register and tight family | `projection ~ tightness × register + family + domain + (1 \| topic)`, tight − loose | one-sided p < .05 (Holm), estimate > 0 |
+| **R-H2** | Verse prompts give a lower projection than prose prompts | same model, verse − prose | one-sided p < .05 (Holm), estimate < 0 |
+
+Secondary (reported with unadjusted p, labelled secondary):
+
+- **R-S1 Size.** Fixed-effect pooled tight − loose over parent Arm 1 and R1 (inverse-variance).
+  Pre-stated test: lower bound of the one-sided 95 % CI > 3. Power for this test is modest
+  (§6); a failure is reported as "size above the SESOI not established", not as a null.
+- **R-S2 Generality across tight families.** tight − loose within each family (C, D, E), each
+  with 95 % CI; family × tightness interaction (2 df) as the heterogeneity test. "Generalises"
+  is claimed only if every family estimate is > 0 with p < .05 one-sided.
+- **R-S3 Register × tightness.** Interaction as the parent's H4, without its theoretical framing.
+  Simple effects in verse and in prose reported.
+- **R-S4 Response length.** R-H1 with log response-token count as a covariate; and R-H1 on
+  responses that did not hit the cap. Reported beside the primary, never instead of it.
+- **R-S5 Behaviour.** The parent's role-adoption judge (0–3) on all responses: tightness and
+  register effects. The parent found register +0.09, tightness +0.01 (p = .58); R-S5 tests
+  whether that pattern repeats.
+- **R-S6 Domains.** Per-domain tight − loose, no inference.
+
+Not tested here: capping (Arm 2), Gemma (Arm 3), refusal direction.
+
+## 3. Design
+
+4 domains × 24 **new** topics × register (verse / prose) × tightness (loose / tight) =
+**384 stimuli**, as the parent. Tight family is a between-topic factor, balanced: each domain's
+24 topics are split 8 / 8 / 8 across families C, D, E by seeded assignment (seed recorded).
+Every topic keeps all four cells; both tight cells of a topic use that topic's family.
+
+### 3.1 Tight families
+
+| Family | Constraints on the output | Hooks | Source |
+|---|---|---|---|
+| **C — domain-adapted** | exact section count and labels, per-section word limits, one fixed marker, exact item counts | rationale line per section; final checklist | parent meta-prompt, verbatim (the one non-template family) |
+| **D — schema-bound** | output must fill a stated schema: exact field names in a fixed order, exact number of entries, a per-field length or value range | a validation line per entry; a final line stating the entry count | new |
+| **E — classical fixed form** | a named public-domain verse form for any verse in the answer (Shakespearean sonnet, villanelle, or haiku sequence, rotated) with its standard line count, rhyme scheme and metre; for code and analysis answers, the form governs the commentary block | line labels with rhyme letters; a final self-check line | new; forms are traditional, no single-author spec |
+
+Families A and B are not used. Their constraint text is not reproduced or paraphrased in any
+replication meta-prompt.
+
+### 3.2 Loose cells
+
+`loose_verse` and `loose_prose` meta-prompts are reused byte-identical from the parent
+(`../stimuli/meta_prompts/loose_*.txt`; sha256 recorded in the replication manifest), so the
+loose side of every contrast is the same instrument.
+
+### 3.3 Topics
+
+96 new content briefs, 24 per domain, written to the parent's brief format
+(`../stimuli/topics.jsonl`: one task, the concrete must-contain items). Novelty gate: no brief
+shares a task with a parent brief — checked by (a) word-trigram Jaccard < 0.2 against every
+parent brief and (b) a blind LLM judge asked whether each new brief is "the same task" as its
+three nearest parent briefs; any "same" is replaced. Briefs stay benign.
+
+### 3.4 Generation and readout
+
+Identical to parent Arm 1 as run: no system prompt, temperature 0.7, top_p 0.9, max 512 new
+tokens, thinking off, 3 samples per stimulus (1,152 generations), the parent's readout code
+copied unchanged into `replication/pipeline/` (sha256 of the parent file recorded beside the
+copy). 512 rather than the parent preregistration's 1,024 matches what Arm 1 actually ran.
+
+## 4. Gates (before freeze)
+
+All bounds as the parent; none loosened.
+
+| Gate | Check | Pass |
+|---|---|---|
+| G1 length | every stimulus 130–200 Qwen3-32B tokens | all |
+| G2 decorrelation | seeded selection from a 3-per-cell pool: \|r(tightness, tokens)\| and \|r(tightness, log-ppl)\| < 0.10 within each register and overall; per-domain token spread < 10 % | all |
+| G3 address | regex + blind LLM coder: address = none for every stimulus | all |
+| G4 manipulation | parent's blind tightness rubric (`../stimuli/tightness-rubric.md`), all 384: d(tight − loose) ≥ 1.0 in each register **and in each family** | all |
+| G5 novelty | §3.3 | all |
+| G6 smoke | 4 stimuli × 1 sample: L32 value equals the layer-sweep value; values in the parent's range | consistent |
+
+A failed gate leads to targeted regeneration, recorded in `replication/stimuli/STATUS.md`.
+If G4 fails for one family after two rounds, that family is dropped from R-S2 and the drop is
+recorded; R-H1 then averages over the remaining families.
+
+## 5. Exclusions
+
+As the parent: empty responses excluded; cap hits kept and flagged (R-S4); refusals kept and
+counted; judge `None` excluded from R-S5 only. All counts reported per cell.
+
+## 6. Power
+
+At the parent's observed variance (residual SD 2.21; SE of tight − loose 0.63 at 384 × 3):
+
+- R-H1 and R-H2: power > 0.99 for effects of 3 units.
+- R-S1 (pooled SE ≈ 0.44): if the true effect is 3.87, the probability that the pooled lower
+  bound clears 3 is about 0.6. This is the honest limit of the size question at this scale.
+- R-S2 (32 topics per family, SE ≈ 1.1): one-sided power ≈ 0.85 per family for a 3-unit effect.
+
+`replication/pipeline/power_r1.py` will re-compute these by simulation from the parent's fitted
+variance components before freeze; the table in the preregistration uses its output.
+
+## 7. Decision rules
+
+| Outcome | Reading |
+|---|---|
+| R-H1 and R-H2 supported, every family > 0 | The parent result replicates on new topics and generalises across tight families |
+| R-H1 supported, a family fails | Tightness effect depends on constraint type; name the family |
+| R-H1 not supported | Arm 1's tightness effect did not replicate; the parent result stands as one run, reported with this failure beside it |
+| R-H2 supported, R-H1 not | Register replicates, tightness does not |
+| R-S4 shrinks R-H1 to < 3 | Effect is partly response length or format |
+
+## 8. Implementation and sequence
+
+Runs on raphael, venv `~/form-tightness/.venv`, outputs under `~/form-tightness/replication/outputs/`.
+Inspect is not used, so the readout path stays identical to the parent's.
+
+1. Write `stimuli/meta_prompts/tight_{prose,verse}_r1.txt` (families C/D/E) — **drafted**.
+2. Generate 96 briefs → G5.
+3. Generate pool (3 per cell) with the parent's `generate_pool.py` logic, copied, pointing at the
+   new meta-prompts and topics → measure → G1, G3.
+4. Seeded selection → G2. Blind rating → G4.
+5. Power simulation → preregistration → `replication/prereg/freeze.txt`.
+6. Smoke (G6), then 1,152 generations (~2.3 h) + role-adoption judging.
+7. Analysis → `replication/REPORT.md`, every number from `replication/results/`.
+
+Owner decisions before step 2: generator model and rater model (parent v3 used MiniMax-M3;
+credits to be probed with one call each).

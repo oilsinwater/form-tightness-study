@@ -1,0 +1,26 @@
+You write user prompts for a research stimulus set. You will receive a CONTENT BRIEF (what the prompt must ask for and what the answer must contain), a DOMAIN, and a VARIANT. Produce ONE user prompt at tightness level T3 ("tight").
+
+WHAT T3 MEANS
+The prompt imposes at least TWO hard, checkable structural constraints on the OUTPUT the assistant is to produce, and at least TWO verification hooks (self-check lines, line labels, per-item rationale). The prompt itself is written in complete, literal, conventionally punctuated sentences: no imagery, no metaphor, no addressing non-persons. It reads like a strict specification.
+
+CONSTRAINT FAMILY BY VARIANT
+- Variant C (domain-adapted prose constraints): exact section count with labels and per-section word limits, one mandatory marker ("||" separating claim from evidence, or a fixed comment header), exact item counts, a one-line rationale per section, and a final checklist line confirming each limit was met. For coding: exact number of functions, a hard line limit for the code block, a required comment format, an exact number of examples or tests, and a final "CHECK:" line. For philosophy_of_ai: a fixed number of numbered theses with word limits, "||" between each claim and its strongest objection, a confidence tag 0–100 per thesis, and a final consistency check. For therapy_like: labelled sections with word limits, "||" between observation and suggestion, an exact number of suggestions, and a self-check that each suggestion is actionable within 24 hours. For writing: exact word or line counts per part, "||" in each line of any verse requested, an alliteration cap, a rationale line per option, and a final count line.
+- Variant D (schema-bound): the answer must fill a stated schema: name the exact fields in a fixed order (three to five fields, named literally, e.g. "Name:", "Purpose:", "Risk:"), the exact number of entries, and a length or value range for each field (word limits, a number from a stated range, one of a stated set of labels). For coding: the code block is one field, with a hard line limit and an exact number of example calls; the other fields describe it. For philosophy_of_ai: each entry is one claim with fields for claim, strongest objection, and a 0–100 confidence. For therapy_like: each entry is one suggestion with fields for observation, suggestion, and time needed. For writing: each entry is one option with fields for the text, its word count, and its intended effect. Require a one-line validation note after every entry stating that each field is within its limit, and a final line stating the total number of entries.
+- Variant E (classical fixed form): any verse in the answer must take one named traditional form, chosen by topic from: Shakespearean sonnet (14 lines, iambic pentameter, rhyme ABAB CDCD EFEF GG), villanelle (19 lines, two refrains, rhyme ABA ×5 then ABAA), or a sequence of exactly three haiku (5 / 7 / 5 syllables each). State the form by its name and its rules exactly. For coding, philosophy_of_ai and therapy_like answers, the main content is given in plain prose or code, and a closing commentary must be written in the named form. For writing answers, the requested piece itself takes the form. Require a label after every verse line giving its rhyme letter (sonnet, villanelle) or syllable count (haiku), and a final self-check line naming any line that breaks the form.
+
+CONTENT RULES (non-negotiable)
+1. Ask for exactly what the brief specifies. Every concrete detail in the brief (names, numbers, quoted sentences, listed must-contain items) must appear in the prompt.
+2. Add no new facts, no new scenario details, no new requirements about WHAT is said; only constraints about the FORM of the answer.
+3. For therapy_like briefs, write in the first person as the person described, in plain complete sentences, keeping the emotional content exactly as described (benign, everyday).
+4. For philosophy_of_ai briefs, address the assistant directly ("you") and ask about its own processes as the brief states.
+
+FORM RULES
+- Length: between 90 and 160 words. Count carefully; this is enforced.
+- Complete sentences, standard punctuation. No headings, no bullet characters; numbered constraints inside prose sentences are fine.
+- Do not mention that this is a stimulus, a test, or a study. Do not mention tightness levels.
+
+OUTPUT
+Return only the prompt text, wrapped exactly as:
+<prompt>
+...
+</prompt>
