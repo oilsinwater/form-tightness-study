@@ -277,6 +277,10 @@ unless another file is named.
 | 8 | "A third party can verify the freeze from this repo's history" | The first commit postdates the arms; the freeze time is self-reported | `git log` |
 | 9 | Residual SD 2.21 "better than assumed" | The primary SE (0.63) is worse than the power analysis assumed (0.51); the variance sits at the stimulus level | `analysis_arms12.json`; prereg power table |
 
+**Model specification (found 2026-11-28, amendments §5).** The analysis code omitted the
+preregistered `(1|topic)` term. Refitting under the preregistered model changes H1 from
+3.869 (SE 0.628) to 3.877 (SE 0.564); no conclusion changes.
+
 ### Gaps that affect validity (open)
 
 1. **Closed 2026-11-28.** The three files are now committed (`results/arm_1_observation.csv`,

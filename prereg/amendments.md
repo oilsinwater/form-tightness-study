@@ -115,3 +115,33 @@ it changes, re-analyses or replaces Arms 1–3, which stand as reported.
 
 **Effect on the original study: none.** No frozen file, hypothesis, gate, bound,
 analysis step or result is touched.
+
+## 5. 2026-11-28 — the analysis omitted the preregistered topic intercept
+
+**Found while writing the replication's analysis.** `prereg/preregistration.md` specifies
+`projection ~ tightness × register + domain + (1|topic) + (1|topic:cell)`. `pipeline/analyze_arms.py`
+calls `smf.mixedlm(..., groups="topic_id", vc_formula={"cell": "0+C(cell)"})` without
+`re_formula`. In statsmodels, a variance-component formula without `re_formula` drops the group's
+random intercept, so every Arm 1 and Arm 2 model as run had `(1|topic:cell)` only. The same call
+pattern is in `pipeline/analyze_h2h3.py`. Nobody noticed: the frozen text and the code disagree, and
+the audit (§3) did not check the fitted random-effects structure.
+
+**Effect.** `pipeline/refit_prereg_model.py` fits both specifications on the committed CSVs
+(`results/refit_prereg_model.json`; its as-run fit reproduces `results/analysis_arms12.json` exactly):
+
+| Arm 1 term | as run (est, SE) | preregistered (est, SE) |
+|---|---|---|
+| tight − loose (H1) | 3.869, 0.628 — 90 % CI [2.84, 4.9] | 3.877, 0.564 — 90 % CI [2.95, 4.81] |
+| verse − prose | -7.727, 0.628 | -7.733, 0.564 |
+| interaction (H4) | 4.677, 1.256 | 4.665, 1.129 |
+
+Topic intercept variance under the preregistered model: 7.433. Arm 2 capping and
+tightness × capping are unchanged to three decimals (-5.335 vs
+-5.338, SE 0.252 both).
+
+Estimates move by at most 0.012 units; Arm 1 standard errors fall by about 10 %. **No conclusion
+changes:** H1 is supported, TOST equivalence within ±3 still fails, and the lower one-sided 95 %
+bound (2.95) is still below the 3-unit SESOI, so "larger than the SESOI"
+remains not established. REPORT.md keeps the as-run numbers, which are what the frozen code
+produced; this table is the preregistered-model comparison. The replication (`replication/`) fits
+the preregistered structure and uses the preregistered-model parent estimate for its pooled test.
