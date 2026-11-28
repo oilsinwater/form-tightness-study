@@ -12,13 +12,14 @@ removes the gap, the Gemma replication fails with a reversed sign, and the behav
 belongs to register rather than tightness. An audit on 2026-11-04 corrected several statements
 and lists the open validity gaps: [`REPORT.md` → Audit corrections](REPORT.md#audit-corrections-2026-11-04).
 
+**Replication (2026-11-28): tightness did not replicate; register did.** On 96 new topics with three balanced tight forms, tight − loose = -0.43 (95 % CI -1.78 to +0.93); verse − prose = -6.72. The tight forms disagree: the two that ask for prose or structured answers reproduce the effect, the one that asks for a verse answer reverses it. See [`replication/REPORT.md`](replication/REPORT.md).
+
 **Status.** Preregistration frozen 2026-10-31 (`prereg/freeze.txt`, 13 file hashes, all verifying).
 Arms 1–3 complete. OSF registration will **not** be filed (`prereg/amendments.md` §4), so the freeze time stays
 self-reported (§3.9).
 `prereg/null-result-writeup.md` is a pre-data anti-HARKing draft for the null branch and carries
 no results. The motif-swap follow-up (`prereg/followup-motif-swap/`) is superseded and will not
-be run. A separate replication on new topics and non-template tight forms is planned in
-[`replication/`](replication/PLAN.md) (not yet frozen, no data).
+be run. The replication in [`replication/`](replication/REPORT.md) is complete (frozen 2026-11-28 before data).
 
 ## The question
 

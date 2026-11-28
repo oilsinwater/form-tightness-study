@@ -1,5 +1,8 @@
 # Prompt-form tightness and the Assistant Axis
 
+> **Replication (2026-11-28): tightness did not replicate; register did.** On 96 new topics with three balanced tight forms, tight − loose = -0.43 (95 % CI -1.78 to +0.93); verse − prose = -6.72. The tight forms disagree: the two that ask for prose or structured answers reproduce the effect, the one that asks for a verse answer reverses it. See [`replication/REPORT.md`](replication/REPORT.md).
+
+
 **A preregistered test on Qwen3-32B with a capping arm and a Gemma-2-27B replication.**
 
 Results report, 2026-11-04. Every number here comes from a file in `results/`.

@@ -1,0 +1,42 @@
+{
+ "label": "exploratory, not preregistered",
+ "tight_variant_counts": {
+  "('prose', 'A')": 5,
+  "('prose', 'B')": 7,
+  "('prose', 'C')": 84,
+  "('verse', 'A')": 8,
+  "('verse', 'B')": 37,
+  "('verse', 'C')": 51
+ },
+ "tight_minus_loose_by_variant_register": {
+  "A/prose": {
+   "gap": -2.49,
+   "n": 12
+  },
+  "A/verse": {
+   "gap": 1.96,
+   "n": 24
+  },
+  "B/prose": {
+   "gap": -4.74,
+   "n": 21
+  },
+  "B/verse": {
+   "gap": 1.62,
+   "n": 106
+  },
+  "C/prose": {
+   "gap": 2.32,
+   "n": 249
+  },
+  "C/verse": {
+   "gap": 10.45,
+   "n": 151
+  }
+ },
+ "tight_resp_tokens_by_variant": {
+  "A": 369.2,
+  "B": 387.6,
+  "C": 164.6
+ }
+}
