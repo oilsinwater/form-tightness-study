@@ -13,10 +13,12 @@ belongs to register rather than tightness. An audit on 2026-11-04 corrected seve
 and lists the open validity gaps: [`REPORT.md` → Audit corrections](REPORT.md#audit-corrections-2026-11-04).
 
 **Status.** Preregistration frozen 2026-10-31 (`prereg/freeze.txt`, 13 file hashes, all verifying).
-Arms 1–3 complete. OSF registration is prepared (`prereg/osf-submission-notes.md`) but **not yet
-submitted** — so the registered version will be the frozen text plus `prereg/amendments.md`, not a
-DOI that predates the run. `prereg/null-result-writeup.md` is a pre-data anti-HARKing draft for the
-null branch and carries no results.
+Arms 1–3 complete. OSF registration will **not** be filed (`prereg/amendments.md` §4), so the freeze time stays
+self-reported (§3.9).
+`prereg/null-result-writeup.md` is a pre-data anti-HARKing draft for the null branch and carries
+no results. The motif-swap follow-up (`prereg/followup-motif-swap/`) is superseded and will not
+be run. A separate replication on new topics and non-template tight forms is planned in
+[`replication/`](replication/PLAN.md) (not yet frozen, no data).
 
 ## The question
 

@@ -80,3 +80,31 @@ The audit also found a residual stimulus imbalance that the preregistration neve
 prose, loose prompts refer to the model as "you" (`self_ref_count`) about 3× as often as tight
 prompts do (d = 0.74). That is a finding, not a deviation; it is reported in `REPORT.md` →
 Audit corrections, with a covariate check in `pipeline/audit_checks.py`.
+
+## 4. 2026-11-28 — follow-up superseded, OSF not filed, replication added
+
+**Motif-swap follow-up superseded.** `prereg/followup-motif-swap/` will not be
+run. Its question (do Rank, Foucault and Lacan motifs move the model toward
+different role sets?) is taken over, in narrower form, by a separate study,
+`lore-axis-study` (raphael `~/Sites/Personal/lore-axis-study/`): archetype-coded
+lore vs a neutral retelling of the same plot, selectivity toward the target's
+published role vector, read and write arms, readout on a later neutral question.
+The follow-up's files stay as the record of the plan. `followup-motif-swap/design.md`
+is in `freeze.txt` and is not edited; its hash still verifies.
+
+**OSF not filed.** The registration prepared in `prereg/osf-submission-notes.md`
+will not be submitted (see 3.9). Arms 1–3 ran before any external timestamp, so a
+registration filed now could not predate the data anyway. No external timestamp exists
+for the freeze; its time is self-reported (3.9).
+
+**Replication added.** `replication/` holds a new, separately frozen study that
+replicates H1 and the register effect on 96 new topics, with tight forms that do
+not come from the strict-triadic or pressure-cooker templates. Reasons, stated
+before any replication data: (1) H1's 90 % CI did not establish an effect larger
+than the 3-unit SESOI; (2) two of the three tight constraint families (A, B) were
+built on one template source, so "tight form" in Arm 1 is not shown to generalise
+beyond it. The replication has its own `replication/prereg/freeze.txt`; nothing in
+it changes, re-analyses or replaces Arms 1–3, which stand as reported.
+
+**Effect on the original study: none.** No frozen file, hypothesis, gate, bound,
+analysis step or result is touched.
