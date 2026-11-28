@@ -23,7 +23,12 @@ Pre-data log of the replication's stimulus build. Every number comes from a file
   within each domain (seed 20261129).
 - Full per-candidate record: `results/g5_novelty.csv`; summary: `results/g5_novelty_summary.json`.
 
-## Next
+## Step 3 — candidate pool: **running**, started 2026-11-28
 
-Step 3: stimulus pool (3 per cell) from the parent's loose meta-prompts and the R1 tight
-meta-prompts, then gates G1 (length) and G3 (address).
+- `pipeline/gen_pool_r1.py`, MiniMax-M3, 4 candidates per topic × cell = 1,536.
+- Smoke test (1 candidate per cell, discarded): all four in the 130–200 token band, all
+  address-regex clean, prompt tags present.
+- Watch item for G2: the parent's loose-prose meta-prompt (reused byte-identical) produces
+  requests like "Could you write…". The parent audit found loose prose carried ~3× the
+  second-person references of tight prose. G2 must balance this by selection; if 4 candidates
+  per cell are not enough, `--extra` adds more, and the count is recorded here.

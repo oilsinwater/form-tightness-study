@@ -111,7 +111,7 @@ All bounds as the parent; none loosened.
 | Gate | Check | Pass |
 |---|---|---|
 | G1 length | every stimulus 130–200 Qwen3-32B tokens | all |
-| G2 decorrelation | seeded selection from a 3-per-cell pool: \|r(tightness, tokens)\| and \|r(tightness, log-ppl)\| < 0.10 within each register and overall; per-domain token spread < 10 %; **\|d(tight − loose)\| < 0.2 on `self_ref_count` and `second_person_count` within each register** (new, from the audit) | all |
+| G2 decorrelation | seeded selection from a 4-per-cell pool (as the parent's v3 verse cells): \|r(tightness, tokens)\| and \|r(tightness, log-ppl)\| < 0.10 within each register and overall; per-domain token spread < 10 %; **\|d(tight − loose)\| < 0.2 on `self_ref_count` and `second_person_count` within each register** (new, from the audit) | all |
 | G3 address | regex + blind LLM coder: address = none for every stimulus | all |
 | G4 manipulation | parent's blind tightness rubric (`../stimuli/tightness-rubric.md`), all 384, rater 1: d(tight − loose) ≥ 1.0 in each register **and in each family**; plus rater 2 on a seeded 60-item subset, **ICC(2,1) ≥ 0.75** (the parent's frozen gate, never run there: amendments 3.5) | all |
 | G5 novelty | §3.3 | all |
@@ -155,8 +155,8 @@ Inspect is not used, so the readout path stays identical to the parent's.
 
 1. Write `stimuli/meta_prompts/tight_{prose,verse}_r1.txt` (families C/D/E) — **drafted**.
 2. Generate 96 briefs → G5 — **passed 2026-11-28** (`stimuli/STATUS.md`).
-3. Generate pool (3 per cell) with the parent's `generate_pool.py` logic, copied, pointing at the
-   new meta-prompts and topics → measure → G1, G3.
+3. Generate pool (4 per cell, 1,536 candidates) with `pipeline/gen_pool_r1.py`, the parent's
+   `generate_pool.py` logic pointed at the new meta-prompts and topics → measure → G1, G3. **Running 2026-11-28.**
 4. Seeded selection → G2. Blind rating → G4.
 5. Power simulation → preregistration → `replication/prereg/freeze.txt`.
 6. Smoke (G6), then 1,152 generations (~2.3 h) + role-adoption judging.
