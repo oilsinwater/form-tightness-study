@@ -106,5 +106,12 @@ built on one template source, so "tight form" in Arm 1 is not shown to generalis
 beyond it. The replication has its own `replication/prereg/freeze.txt`; nothing in
 it changes, re-analyses or replaces Arms 1–3, which stand as reported.
 
+**Audit item 3.10 closed.** The Arm 1 and Arm 2 per-generation CSVs and the final
+384-item ratings were copied unchanged from the analysis host into `results/`
+(ratings as `tightness_ratings_v3.csv`; the freeze-time snapshot at
+`stimuli/tightness_ratings.csv` is kept). `pipeline/reproduce_arms12.py` runs
+`pipeline/analyze_arms.py` unchanged on those files and matches the committed
+`results/analysis_arms12.json` on all 30 keys.
+
 **Effect on the original study: none.** No frozen file, hypothesis, gate, bound,
 analysis step or result is touched.

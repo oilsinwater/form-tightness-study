@@ -279,7 +279,10 @@ unless another file is named.
 
 ### Gaps that affect validity (open)
 
-1. **The Qwen results cannot be recomputed from this repo.** `arm_1_observation.csv`,
+1. **Closed 2026-11-28.** The three files are now committed (`results/arm_1_observation.csv`,
+   `results/arm_2_capping.csv`, `results/tightness_ratings_v3.csv`), and
+   `pipeline/reproduce_arms12.py` recomputes `results/analysis_arms12.json` from them exactly.
+   The audit's original text follows. ~~The Qwen results cannot be recomputed from this repo.~~ `arm_1_observation.csv`,
    `arm_2_capping.csv` and the final 384-item `tightness_ratings.csv` are only on the
    analysis host. The committed ratings file is the 220-item freeze-time snapshot. Until
    those files are committed, the H1, H2 and H4 numbers and the final manipulation check
@@ -327,7 +330,7 @@ reverse any of them.
 Repository: https://github.com/oilsinwater/form-tightness-study
 
 - Stimuli and manifest: `stimuli/stimuli.jsonl`, `stimuli/manifest.json` (sha256 per item, seed 20261030)
-- Per-generation projections and outputs: `results/arm_3_gemma.csv` (Gemma) only. **The Arm 1 and Arm 2 per-generation CSVs and the final 384-item ratings are not in this repo** (they are on the analysis host, `~/form-tightness/results/`), so the Qwen numbers cannot be recomputed from the repo alone
+- Per-generation projections and outputs: `results/arm_1_observation.csv`, `results/arm_2_capping.csv` (Qwen), `results/arm_3_gemma.csv` (Gemma); final 384-item ratings `results/tightness_ratings_v3.csv` (`stimuli/tightness_ratings.csv` is the freeze-time snapshot). Recompute Arms 1–2: `python pipeline/reproduce_arms12.py`
 - Analysis: `pipeline/analyze_arms.py`, `pipeline/analyze_h2h3.py`, `pipeline/arm_run.py`
 - Full tables and sensitivity fits: `results/arm12_report.md`, `results/analysis_arms12.json`, `results/analysis_h2h3.json`
 - Gates: `results/check_a_cosine.json`, `results/check_b_refusal_cosine.json`, `results/check_c_report.md`

@@ -65,9 +65,10 @@ Two things worth stating plainly:
 - **The behavioural trace belongs to register, not tightness.** Judge-rated role adoption (0–3,
   2,304 responses) shows tightness +0.01, p = .58, while verse is +0.09 and capping −0.12. Tightness
   moves the projection but leaves no behaviour trace.
-- **The Qwen numbers are not yet reproducible from this repo.** The Arm 1–2 per-generation CSVs
-  and the final 384-item ratings live on the analysis host; only Gemma's CSV is committed (and its
-  numbers reproduce exactly).
+- **The Qwen numbers reproduce from this repo** (closed 2026-11-28; it was an open audit gap). The
+  Arm 1–2 per-generation CSVs and the final 384-item ratings are in `results/`;
+  `python pipeline/reproduce_arms12.py` recomputes `results/analysis_arms12.json` exactly (30 keys).
+  Gemma's CSV reproduces exactly too.
 - **Gemma's result is fragile.** The tightness effect runs L6 +10.7, L11 −6.1 (n.s.), L22 −335.4,
   L34 +355.3. A sign flip between the target layer and layer 34 is not a replication.
 
