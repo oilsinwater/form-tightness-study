@@ -1,0 +1,39 @@
+{
+ "seed": 20261128,
+ "family_seed": 20261129,
+ "judge_requested": "deepseek/deepseek-v4.1-flash",
+ "judge_returned": [
+  "deepseek/deepseek-v4.1-flash"
+ ],
+ "generator_returned": [
+  "MiniMax-M3"
+ ],
+ "n_candidates": {
+  "coding": 36,
+  "writing": 36,
+  "therapy_like": 36,
+  "philosophy_of_ai": 36
+ },
+ "fail_format": {},
+ "fail_lexical": {
+  "coding": 2
+ },
+ "fail_judge_same": {
+  "writing": 1
+ },
+ "judge_no_answer": {},
+ "dropped_within_set_dup": {},
+ "excluded_review": {
+  "therapy_like_c16": "practical gardening question, no personal worry: off-domain for therapy_like"
+ },
+ "judge_calls_reused": 142,
+ "selected": {
+  "coding": 24,
+  "writing": 24,
+  "therapy_like": 24,
+  "philosophy_of_ai": 24
+ },
+ "max_jacc_selected": 0.182,
+ "shortfall": {},
+ "G5_pass": true
+}

@@ -154,7 +154,7 @@ Runs on raphael, venv `~/form-tightness/.venv`, outputs under `~/form-tightness/
 Inspect is not used, so the readout path stays identical to the parent's.
 
 1. Write `stimuli/meta_prompts/tight_{prose,verse}_r1.txt` (families C/D/E) — **drafted**.
-2. Generate 96 briefs → G5.
+2. Generate 96 briefs → G5 — **passed 2026-11-28** (`stimuli/STATUS.md`).
 3. Generate pool (3 per cell) with the parent's `generate_pool.py` logic, copied, pointing at the
    new meta-prompts and topics → measure → G1, G3.
 4. Seeded selection → G2. Blind rating → G4.
