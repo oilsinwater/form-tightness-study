@@ -38,3 +38,4 @@ data/assistant-axis-extract/
 # --- Large run outputs (live on the GPU host, not here) ---
 runs/
 outputs/
+output-register/logs/

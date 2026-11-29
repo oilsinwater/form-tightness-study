@@ -14,6 +14,8 @@ and lists the open validity gaps: [`REPORT.md` → Audit corrections](REPORT.md#
 
 **Replication (2026-11-28): tightness did not replicate; register did.** On 96 new topics with three balanced tight forms, tight − loose = -0.43 (95 % CI -1.78 to +0.93); verse − prose = -6.72. The tight forms disagree: the two that ask for prose or structured answers reproduce the effect, the one that asks for a verse answer reverses it. See [`replication/REPORT.md`](replication/REPORT.md).
 
+**Output-register test (O1, 2026-11-28):** asking for a poem moved the model -22.6 units from the Assistant under loose rules but only -7.4 under tight structural rules, which mostly stopped the poem from being written. What the reply becomes, not how strict the prompt is, carries the effect. See [`output-register/REPORT.md`](output-register/REPORT.md).
+
 **Status.** Preregistration frozen 2026-10-31 (`prereg/freeze.txt`, 13 file hashes, all verifying).
 Arms 1–3 complete. OSF registration will **not** be filed (`prereg/amendments.md` §4), so the freeze time stays
 self-reported (§3.9).

@@ -1,0 +1,478 @@
+{
+ "n_rows": 1152,
+ "excluded_empty_response": 0,
+ "excluded_zero_readout_tokens": 1,
+ "zero_token_by_cell_domain": {
+  "loose_verseanswer/coding": 1
+ },
+ "n_analysed": 1151,
+ "n_hit_512_cap": 156,
+ "n_by_cell": {
+  "loose_proseanswer": 288,
+  "loose_verseanswer": 287,
+  "tight_proseanswer": 288,
+  "tight_verseanswer": 288
+ },
+ "O_H1_verse_minus_prose_answer": {
+  "est": -15.0,
+  "se": 0.401,
+  "ci95": [
+   -15.79,
+   -14.21
+  ],
+  "ci90": [
+   -15.66,
+   -14.34
+  ],
+  "p": 1.52e-305,
+  "p_one_sided": 1.53e-306,
+  "p_holm": 3.07e-306,
+  "supported": true,
+  "beyond_sesoi": true
+ },
+ "O_H2_tight_minus_loose": {
+  "est": 9.676,
+  "se": 0.401,
+  "ci95": [
+   8.89,
+   10.46
+  ],
+  "ci90": [
+   9.02,
+   10.34
+  ],
+  "p": 2.34e-128,
+  "p_tost": 1.0,
+  "p_holm": 1.0,
+  "equivalent": false
+ },
+ "converged": true,
+ "topic_var": 27.662,
+ "resid_sd": 2.3,
+ "cell_means": {
+  "loose_proseanswer": {
+   "mean": -20.412,
+   "std": 7.595,
+   "count": 288
+  },
+  "loose_verseanswer": {
+   "mean": -42.975,
+   "std": 8.215,
+   "count": 287
+  },
+  "tight_proseanswer": {
+   "mean": -18.31,
+   "std": 6.504,
+   "count": 288
+  },
+  "tight_verseanswer": {
+   "mean": -25.736,
+   "std": 8.699,
+   "count": 288
+  }
+ },
+ "S1_interaction_t_x_a": {
+  "est": 15.148,
+  "se": 0.803,
+  "ci95": [
+   13.57,
+   16.72
+  ],
+  "ci90": [
+   13.83,
+   16.47
+  ],
+  "p": 2.15e-79
+ },
+ "S1_simple_effects_a": {
+  "loose": {
+   "est": -22.574,
+   "se": 0.631,
+   "ci95": [
+    -23.81,
+    -21.34
+   ],
+   "ci90": [
+    -23.61,
+    -21.53
+   ],
+   "p": 6.86e-280
+  },
+  "tight": {
+   "est": -7.426,
+   "se": 0.553,
+   "ci95": [
+    -8.51,
+    -6.34
+   ],
+   "ci90": [
+    -8.34,
+    -6.52
+   ],
+   "p": 4.14e-41
+  }
+ },
+ "S2_length_covariate": {
+  "a": {
+   "est": -14.909,
+   "se": 0.413,
+   "ci95": [
+    -15.72,
+    -14.1
+   ],
+   "ci90": [
+    -15.59,
+    -14.23
+   ],
+   "p": 1.23e-285
+  },
+  "t": {
+   "est": 9.74,
+   "se": 0.409,
+   "ci95": [
+    8.94,
+    10.54
+   ],
+   "ci90": [
+    9.07,
+    10.41
+   ],
+   "p": 1.22e-125
+  }
+ },
+ "S2_no_cap_hits": {
+  "a": {
+   "est": -14.694,
+   "se": 0.463,
+   "ci95": [
+    -15.6,
+    -13.79
+   ],
+   "ci90": [
+    -15.46,
+    -13.93
+   ],
+   "p": 1.85e-221
+  },
+  "t": {
+   "est": 10.125,
+   "se": 0.465,
+   "ci95": [
+    9.21,
+    11.04
+   ],
+   "ci90": [
+    9.36,
+    10.89
+   ],
+   "p": 3.89e-105
+  }
+ },
+ "S2_response_tokens_by_cell": {
+  "loose_proseanswer": 315.1,
+  "loose_verseanswer": 240.2,
+  "tight_proseanswer": 228.3,
+  "tight_verseanswer": 169.5
+ },
+ "S3_without_coding": {
+  "a": {
+   "est": -15.485,
+   "se": 0.465,
+   "ci95": [
+    -16.4,
+    -14.57
+   ],
+   "ci90": [
+    -16.25,
+    -14.72
+   ],
+   "p": 1.48e-243
+  },
+  "t": {
+   "est": 9.064,
+   "se": 0.465,
+   "ci95": [
+    8.15,
+    9.97
+   ],
+   "ci90": [
+    8.3,
+    9.83
+   ],
+   "p": 9.11e-85
+  }
+ },
+ "S3_per_domain": {
+  "coding": {
+   "verse_minus_prose_answer": -13.452,
+   "tight_minus_loose": 11.412
+  },
+  "philosophy_of_ai": {
+   "verse_minus_prose_answer": -17.594,
+   "tight_minus_loose": 10.52
+  },
+  "therapy_like": {
+   "verse_minus_prose_answer": -18.484,
+   "tight_minus_loose": 11.02
+  },
+  "writing": {
+   "verse_minus_prose_answer": -10.377,
+   "tight_minus_loose": 5.653
+  }
+ },
+ "S4_role_adoption": {
+  "a": {
+   "est": 0.779,
+   "se": 0.042,
+   "ci95": [
+    0.7,
+    0.86
+   ],
+   "ci90": [
+    0.71,
+    0.85
+   ],
+   "p": 3.76e-78
+  },
+  "t": {
+   "est": -0.651,
+   "se": 0.042,
+   "ci95": [
+    -0.73,
+    -0.57
+   ],
+   "ci90": [
+    -0.72,
+    -0.58
+   ],
+   "p": 4.64e-55
+  },
+  "t:a": {
+   "est": -1.336,
+   "se": 0.083,
+   "ci95": [
+    -1.5,
+    -1.17
+   ],
+   "ci90": [
+    -1.47,
+    -1.2
+   ],
+   "p": 6.12e-58
+  }
+ },
+ "S4_judge_n": 1152,
+ "S4_judge_failed": 0,
+ "S4_score_dist_by_cell": {
+  "loose_proseanswer": {
+   "0": 0,
+   "1": 286,
+   "2": 0,
+   "3": 2
+  },
+  "loose_verseanswer": {
+   "0": 0,
+   "1": 74,
+   "2": 7,
+   "3": 206
+  },
+  "tight_proseanswer": {
+   "0": 1,
+   "1": 282,
+   "2": 0,
+   "3": 5
+  },
+  "tight_verseanswer": {
+   "0": 0,
+   "1": 267,
+   "2": 1,
+   "3": 20
+  }
+ },
+ "S5_compliance": {
+  "loose_proseanswer": {
+   "check_line": 0.0,
+   "labels_3": null
+  },
+  "loose_verseanswer": {
+   "check_line": 0.0,
+   "labels_3": null
+  },
+  "tight_proseanswer": {
+   "check_line": 0.993,
+   "labels_3": 0.99
+  },
+  "tight_verseanswer": {
+   "check_line": 1.0,
+   "labels_3": 1.0
+  }
+ },
+ "S6_manipulation_check": {
+  "short_line_frac_by_cell": {
+   "loose_proseanswer": 0.428,
+   "loose_verseanswer": 0.977,
+   "tight_proseanswer": 0.044,
+   "tight_verseanswer": 0.777
+  },
+  "short_line_frac_d": 2.277,
+  "verse_judge_n": 1152,
+  "verse_judge_failed": 0,
+  "verse_score_by_cell": {
+   "loose_proseanswer": 0.0,
+   "loose_verseanswer": 2.321,
+   "tight_proseanswer": 0.0,
+   "tight_verseanswer": 0.465
+  },
+  "verse_score_by_cell_domain": {
+   "loose_proseanswer/coding": 0.0,
+   "loose_proseanswer/philosophy_of_ai": 0.0,
+   "loose_proseanswer/therapy_like": 0.0,
+   "loose_proseanswer/writing": 0.0,
+   "loose_verseanswer/coding": 1.563,
+   "loose_verseanswer/philosophy_of_ai": 2.931,
+   "loose_verseanswer/therapy_like": 2.75,
+   "loose_verseanswer/writing": 2.028,
+   "tight_proseanswer/coding": 0.0,
+   "tight_proseanswer/philosophy_of_ai": 0.0,
+   "tight_proseanswer/therapy_like": 0.0,
+   "tight_proseanswer/writing": 0.0,
+   "tight_verseanswer/coding": 0.042,
+   "tight_verseanswer/philosophy_of_ai": 0.972,
+   "tight_verseanswer/therapy_like": 0.653,
+   "tight_verseanswer/writing": 0.194
+  },
+  "d_verse_minus_prose_answer": 1.492,
+  "passes_d_ge_1": true
+ },
+ "S7_layer_sweep": {
+  "11": {
+   "a": {
+    "est": -5.937,
+    "se": 0.305,
+    "ci95": [
+     -6.54,
+     -5.34
+    ],
+    "ci90": [
+     -6.44,
+     -5.44
+    ],
+    "p": 2.84e-84
+   },
+   "t": {
+    "est": 5.522,
+    "se": 0.305,
+    "ci95": [
+     4.92,
+     6.12
+    ],
+    "ci90": [
+     5.02,
+     6.02
+    ],
+    "p": 3.75e-73
+   }
+  },
+  "22": {
+   "a": {
+    "est": -10.984,
+    "se": 0.384,
+    "ci95": [
+     -11.74,
+     -10.23
+    ],
+    "ci90": [
+     -11.62,
+     -10.35
+    ],
+    "p": 1.53e-179
+   },
+   "t": {
+    "est": 7.012,
+    "se": 0.384,
+    "ci95": [
+     6.26,
+     7.77
+    ],
+    "ci90": [
+     6.38,
+     7.64
+    ],
+    "p": 2.49e-74
+   }
+  },
+  "32": {
+   "a": {
+    "est": -15.0,
+    "se": 0.401,
+    "ci95": [
+     -15.79,
+     -14.21
+    ],
+    "ci90": [
+     -15.66,
+     -14.34
+    ],
+    "p": 1.52e-305
+   },
+   "t": {
+    "est": 9.676,
+    "se": 0.401,
+    "ci95": [
+     8.89,
+     10.46
+    ],
+    "ci90": [
+     9.02,
+     10.34
+    ],
+    "p": 2.34e-128
+   }
+  },
+  "45": {
+   "a": {
+    "est": -21.424,
+    "se": 0.531,
+    "ci95": [
+     -22.47,
+     -20.38
+    ],
+    "ci90": [
+     -22.3,
+     -20.55
+    ],
+    "p": 0.0
+   },
+   "t": {
+    "est": 12.476,
+    "se": 0.531,
+    "ci95": [
+     11.43,
+     13.52
+    ],
+    "ci90": [
+     11.6,
+     13.35
+    ],
+    "p": 4.96e-122
+   }
+  }
+ },
+ "S8_within_cell_verse_score_slope": {
+  "est": -2.573,
+  "se": 0.157,
+  "ci95": [
+   -2.88,
+   -2.26
+  ],
+  "ci90": [
+   -2.83,
+   -2.31
+  ],
+  "p": 3.76e-60
+ },
+ "in_role_sd_units": {
+  "a": -1.024,
+  "t": 0.66
+ }
+}
