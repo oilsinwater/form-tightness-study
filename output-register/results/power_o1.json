@@ -1,0 +1,12 @@
+{
+ "se_assumed": 0.691,
+ "source": "replication/results/analysis_r1.json R_H1 se",
+ "O_H1_power_at_minus3_alpha0.025": 0.9914,
+ "O_H2_tost_power_true0.0_alpha0.025": 0.9828,
+ "O_H2_tost_power_true1.0_alpha0.025": 0.8249,
+ "O_H2_tost_power_true1.5_alpha0.025": 0.5835,
+ "O_H1_power_at_minus3_alpha0.05": 0.9965,
+ "O_H2_tost_power_true0.0_alpha0.05": 0.993,
+ "O_H2_tost_power_true1.0_alpha0.05": 0.8942,
+ "O_H2_tost_power_true1.5_alpha0.05": 0.7005
+}

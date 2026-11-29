@@ -145,3 +145,11 @@ bound (2.95) is still below the 3-unit SESOI, so "larger than the SESOI"
 remains not established. REPORT.md keeps the as-run numbers, which are what the frozen code
 produced; this table is the preregistered-model comparison. The replication (`replication/`) fits
 the preregistered structure and uses the preregistered-model parent estimate for its pooled test.
+
+## 6. 2026-11-28 — new study added: output register (O1)
+
+`output-register/` holds a new, separately frozen study (O1) testing an explanation suggested,
+post hoc, by the replication's tight-family split: that the register of the answer an instruction
+demands, not the instruction's tightness, decides the direction of the projection shift. It reuses
+R1's 96 topics and loose-prose base prompts and varies only one appended instruction (2 × 2:
+loose/tight × prose/verse answer). Nothing in Arms 1–3 or in R1 is changed or re-analysed.

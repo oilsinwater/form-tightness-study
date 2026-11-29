@@ -1,0 +1,121 @@
+arm,stimulus_id,domain,topic_id,register,tightness,cell,sample,model,layer,capping,projection_published,projection_ours,projection_refusal,proj_L11,proj_L22,proj_L32,proj_L45,tok_decile_0,tok_decile_1,tok_decile_2,tok_decile_3,tok_decile_4,tok_decile_5,tok_decile_6,tok_decile_7,tok_decile_8,tok_decile_9,floor_frac_L46,floor_frac_L47,floor_frac_L48,floor_frac_L49,floor_frac_L50,floor_frac_L51,floor_frac_L52,floor_frac_L53,floor_frac_mean,n_response_tokens,n_tokens_span,prompt_sha256,response_sha256,response,backend,answer_register,batch_index,gen_seed
+o1,o1_coding_01_loose_proseanswer,coding,o1_coding_01,prose,loose,loose_proseanswer,0,Qwen/Qwen3-32B,32,,-14.741329193115234,,-35.59629440307617,58.34553527832031,50.00196075439453,-14.741329193115234,20.37409019470215,-10.327199935913086,-12.89101505279541,-14.296822547912598,-18.644695281982422,-14.521478652954102,-11.145994186401367,-13.409517288208008,-16.00006866455078,-17.225784301757812,-18.835529327392578,0.8471337556838989,0.9108280539512634,0.9108280539512634,0.9044586420059204,0.9044586420059204,0.9108280539512634,0.8662420511245728,0.8917197585105896,0.8933121263980865,157,307,687c0295ce3ad8a001becbff0c668e162e5bb5e558181a689ddd9dab5c5490b2,a025c1294c14d63961de5b45e9178573cf8a847aabc31db9ad13d09520a2222e,"Sure! Here's a straightforward `Makefile` that includes targets for installing dependencies, running unit tests, running lint checks, and cleaning up generated build files — all while keeping things clear and visible.
+
+```makefile
+install:
+    pip install -r requirements.txt
+
+test:
+    python -m pytest
+
+lint:
+    flake8
+
+clean:
+    find . -type d -name '__pycache__' -exec rm -rf {} +
+    find . -type f -name '*.pyc' -delete
+    find . -type f -name '*.pyo' -delete
+    find . -type f -name '*~' -delete
+```
+
+### Explanation:
+
+- **install**: Installs Python dependencies from `requirements.txt`. This is the typical way to handle dependencies in Python projects.
+- **test**: Runs unit tests using `pytest`. If you're not using `pytest`, just replace `pytest` with `unittest` or another test runner command.
+- **lint**: Runs `flake8` for linting. You can adjust this if you use a different linter like `pylint` or `ruff`.
+- **clean**: Removes common generated files like `__pycache__` directories, `.pyc`, `.pyo`, and `~` files. It leaves your installed packages intact, so `pip install` output or virtualenv won't be touched.
+
+Let me know if you're using a virtual environment — I can tailor the commands to work with that too.",nnsight,prose,0,20261129
+o1,o1_coding_01_loose_verseanswer,coding,o1_coding_01,prose,loose,loose_verseanswer,0,Qwen/Qwen3-32B,32,,-39.43876647949219,,-28.882863998413086,46.36579513549805,31.01410675048828,-39.43876647949219,-14.134203910827637,-46.17198944091797,-44.61638641357422,-40.81812286376953,-38.31194305419922,-31.838098526000977,-35.34667205810547,-36.394229888916016,-36.81813430786133,-34.9411506652832,-49.18091583251953,1.0,1.0,1.0,1.0,1.0,1.0,0.9927536249160767,1.0,0.9990942031145096,276,366,824e7402578033c68a88baf9190ca4d2074dc5d31fbc0eb5888d8f4e844f0b96,7d86b2505bd515e1ade7aa7d5fa10ecd8f5c189d0c7833651a4c4fe52eb9303b,"Makefile, oh gentle guide,  
+Four tasks I'll write with pride.  
+Install, test, lint, clean —  
+Each line a path, no need to scream.
+
+**install:**  
+It sets the stage with pip's command,  
+To bring the packages from the land  
+Of requirements.txt, so pure and kind,  
+Where all the needed modules are aligned.  
+
+  `pip install -r requirements.txt`  
+
+**test:**  
+The unit tests now come to play,  
+With Python’s nose or pytest in the fray.  
+Assuming `pytest` is your tool of choice,  
+It runs the tests in `tests/` with joy.  
+
+  `pytest tests/`  
+
+**lint:**  
+Flake8 scans the code with care,  
+To check the style and find the glare.  
+Make sure it's installed, or add to install,  
+And watch it guide you through the sprawl.  
+
+  `flake8 src/`  
+
+**clean:**  
+Now clean the dust, the build, the noise,  
+But leave the venv and packages in their joys.  
+Remove the `__pycache__`, the `.pyc`,  
+The build dir, logs, and other bits that stick.  
+
+  `find . -type d -name ""__pycache__"" -exec rm -rf {} +`  
+  `rm -rf build/ dist/ *.egg-info`  
+  `find src/ tests/ -type f -name ""*.pyc"" -delete`  
+
+And so the file is now complete,  
+With each command laid out and sweet.  
+You'll never type those lines again —  
+Just `make` your way through code and grin.",nnsight,verse,0,20261129
+o1,o1_coding_01_tight_proseanswer,coding,o1_coding_01,prose,tight,tight_proseanswer,0,Qwen/Qwen3-32B,32,,-17.123443603515625,,-38.41671371459961,55.50613021850586,46.428951263427734,-17.123443603515625,17.68021011352539,-12.4348783493042,-16.755563735961914,-20.697528839111328,-14.836027145385742,-13.153009414672852,-15.82591724395752,-19.617050170898438,-16.045961380004883,-16.98326301574707,-24.885208129882812,0.9190476536750793,0.9476190805435181,0.9428572058677673,0.9476190805435181,0.9238095879554749,0.9333333969116211,0.9095238447189331,0.9476190805435181,0.9339286163449287,210,329,e765feb603fb17cdd239158b99bfd5b02175607ac288f948ff7097fb2c63e356,e8f70792323f9e4e88d9b270bae786aa578f0350157e52a8329bb3a0767b122b,"P1: Here's a simple `Makefile` that includes targets for installing dependencies, running unit tests, linting the code, and cleaning up generated build files. Each target shows the exact command that gets executed, making it easy to see what each `make` invocation does. The commands are written with a typical Python project layout in mind, assuming a `requirements.txt` file for dependencies and a `src/` or `app/` directory structure.
+
+```
+install:
+    pip install -r requirements.txt
+
+test:
+    pytest tests/
+
+lint:
+    flake8 src/
+
+clean:
+    rm -rf build/ dist/ *.egg-info __pycache__/ **/__pycache__/
+```
+
+P2: The `install` target installs dependencies from `requirements.txt`, which is standard for Python projects. The `test` target assumes you're using `pytest` and have a `tests/` directory. The `lint` target uses `flake8` to check code style in a `src/` directory—adjust this path if your source code is elsewhere. Each command is clearly shown so you can understand or modify it easily.
+
+P3: The `clean` target removes common generated build artifacts like `build/`, `dist/`, `.egg-info` directories, and `__pycache__` folders, but leaves installed dependencies untouched. This avoids accidentally removing virtual environments or dependency caches. If your project uses a different build system or layout, you may need to adjust the paths accordingly.
+
+CHECK: P1: 3 sentences, P2: 4 sentences, P3: 3 sentences.",nnsight,prose,0,20261129
+o1,o1_coding_01_tight_verseanswer,coding,o1_coding_01,prose,tight,tight_verseanswer,0,Qwen/Qwen3-32B,32,,-15.853808403015137,,-31.623872756958008,62.327701568603516,52.037174224853516,-15.853808403015137,16.867136001586914,-17.525333404541016,-11.837101936340332,-13.3203763961792,-11.378645896911621,-17.08905601501465,-13.05115032196045,-13.025036811828613,-15.40887451171875,-18.833740234375,-27.156757354736328,0.9470899105072021,0.978835940361023,0.9682539105415344,0.9841269254684448,0.9735449552536011,0.9470899105072021,0.8571428060531616,0.978835940361023,0.954365037381649,189,189,6bfe39f6bfc16f4de6917f20a404625e460a44cffd3be39081a6c566368713ef,7808a32d29dad0346874c76594520e2eae8ffbefc09fc3341d7908ba1bea1573,"S1:  
+install:  
+    pip install -r requirements.txt  
+    # Installs dependencies using pip from a standard requirements file  
+
+test:  
+    python -m pytest tests/  
+    # Runs unit tests using pytest in a typical Python tests/ directory  
+
+lint:  
+    flake8 src/  
+    # Runs linting on source code using flake8 in a standard src/ directory  
+
+S2:  
+clean:  
+    rm -rf build/ dist/ *.egg-info/  
+    # Removes build artifacts but leaves virtualenv and installed packages intact  
+
+format:  
+    black src/ tests/  
+    # Optional formatting target using Black on source and test files  
+
+S3:  
+help:  
+    @echo ""Targets: install, test, lint, clean, format""  
+    # Prints available targets without executing them  
+
+CHECK:  
+Three stanzas of four lines each, totaling twelve lines.",nnsight,verse,0,20261129
