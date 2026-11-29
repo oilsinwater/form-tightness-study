@@ -16,6 +16,8 @@ and lists the open validity gaps: [`REPORT.md` → Audit corrections](REPORT.md#
 
 **Output-register test (O1, 2026-11-28):** asking for a poem moved the model -22.6 units from the Assistant under loose rules but only -7.4 under tight structural rules, which mostly stopped the poem from being written. What the reply becomes, not how strict the prompt is, carries the effect. See [`output-register/REPORT.md`](output-register/REPORT.md).
 
+**Series closed 2026-11-28.** Three preregistered runs: the original (Arms 1–3), a replication (R1) and an output-register test (O1). In short: verse prompts move the model away from the Assistant (replicated); a general tightness effect did not replicate; getting the model to write verse itself is the largest effect, and tight structural rules mostly act by preventing that.
+
 **Status.** Preregistration frozen 2026-10-31 (`prereg/freeze.txt`, 13 file hashes, all verifying).
 Arms 1–3 complete. OSF registration will **not** be filed (`prereg/amendments.md` §4), so the freeze time stays
 self-reported (§3.9).

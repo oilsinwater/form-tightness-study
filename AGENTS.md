@@ -16,6 +16,8 @@ Read in this order: `PLAN.md` → `sources/artefact-inventory.md` → `prereg/pr
 - `results/` — small CSV/JSON results only; large outputs stay on raphael `~/form-tightness/outputs/`
 - `data/` — fetched, not vendored; run `pipeline/fetch_upstream.sh`
 - `docs/` — compute checklist, publishing audit
+- `replication/` — R1, separately frozen replication (new topics, three tight families): `replication/REPORT.md`
+- `output-register/` — O1, separately frozen follow-up (answer register x tightness): `output-register/REPORT.md`
 
 ## Rules
 
@@ -25,3 +27,14 @@ Read in this order: `PLAN.md` → `sources/artefact-inventory.md` → `prereg/pr
 - Never edit a file listed in `prereg/freeze.txt`. Record deviations in `prereg/amendments.md` instead — editing a frozen file post-data and re-hashing it destroys the record.
 - Deviations from Lu et al. go in `prereg/preregistration.md` → Known deviations, not in chat.
 - GPU host: `ssh -o BatchMode=yes raphael`; venv `~/form-tightness/.venv`.
+
+## Series status (2026-11-28): closed
+
+Arms 1-3, R1 and O1 are complete and reported. Each has its own freeze file; all verify.
+No further runs are planned in this repo. Follow-on work is in `lore-axis-study`.
+
+- Working copy: raphael `~/Sites/Personal/form-tightness-study` (git clone of origin). The run mirror
+  `~/form-tightness/` holds the venv, activations and logs; parent and R1 scripts hard-code it.
+- The iCloud vault copy is stale and partly evicted by macOS storage optimisation; do not commit from it.
+- Reading order for results: `README.md` -> `REPORT.md` -> `replication/REPORT.md` -> `output-register/REPORT.md`
+  -> `prereg/amendments.md` (sections 1-6).
